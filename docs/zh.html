@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="智能体会漂移。SyncPlan 给每个 agent 一个显式的同步点和一个纠偏步骤，让一个小团队始终落在同一个共享状态上，而不是把小偏差越滚越大。">
+  <title>SyncPlan · Shen You</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="slate">
+  <header class="mast">
+    <nav class="wrap">
+      <a class="name" href="https://youshengithub.github.io/">Shen You <span>游珅</span></a>
+      <div class="links">
+        <a href="#video">讲解视频</a><a href="#method">方法</a><a href="#results">结果</a>
+      </div>
+      <a class="lang" href="index.html" hreflang="en">English</a>
+    </nav>
+    <section class="wrap hero">
+      <p class="kicker">多智能体协作 · AAAI 2027 投稿 · arXiv:2608.01652</p>
+      <h1>SyncPlan: Long-Horizon LLM Coordination with Explicit Synchronization and Adaptive Correction</h1>
+      <p class="lead">智能体会漂移。SyncPlan 给每个 agent 一个显式的同步点和一个纠偏步骤，让一个小团队始终落在同一个共享状态上，而不是把小偏差越滚越大。</p>
+      <p class="byline">arXiv:2608.01652 · AAAI 2027 投稿，在审</p>
+      <div class="cta"><a class="btn primary" href="#video">观看讲解 ↓</a><a class="btn" href="https://arxiv.org/abs/2608.01652">arXiv</a></div>
+    </section>
+  </header>
+  <main class="wrap">
+    <section id="video">
+      <h2><span class="num">01</span>讲解视频</h2>
+      <figure>
+        <div class="video-frame">
+          <video controls playsinline preload="none" poster="media/syncplan.webp" aria-label="SyncPlan 中文讲解视频">
+            <source src="media/syncplan-zh.mp4" type="video/mp4">
+            你的浏览器不支持 video 标签，可以直接下载 <a href="media/syncplan-zh.mp4">MP4 文件</a>。
+          </video>
+        </div>
+        <figcaption>4K 讲解（普通话旁白）：多智能体流水线在哪里丢掉主线，以及显式同步点能换来什么。</figcaption>
+      </figure>
+    </section>
+
+    <section id="method">
+      <h2><span class="num">02</span>方法</h2>
+            <p class="body">同步是一等对象，不是约定俗成。</p>
+      <div class="points">
+        <div><strong>显式共享状态</strong><p>在任何人据此行动之前，团队先就「什么是真的」达成一致。</p></div>
+        <div><strong>同步点</strong><p>每个 agent 保留一个可回到的点，回退不必重放整条轨迹。</p></div>
+        <div><strong>自适应纠偏</strong><p>子任务偏离时，修改剩余计划，而不是照原样执行到底。</p></div>
+      </div>
+    </section>
+
+    <section id="results">
+      <h2><span class="num">03</span>结果</h2>
+      <div class="metrics">
+      <div class="metric"><b>Long horizon</b><span>漂移才是失效主因</span></div>
+      <div class="metric"><b>Shared state</b><span>行动前先达成一致</span></div>
+      <div class="metric"><b>Correction</b><span>在偏离发生处施加</span></div>
+    </div>
+      <p class="body">由 LLM 调用搭起来的多智能体流水线往往能跑几步，然后崩掉：每个 agent 只依据自己的局部上下文做条件，小偏差不断累积，等到计划明显错了的时候，已经来不及修。SyncPlan 把共享状态显式化，让失败在发生处就被发现。</p>
+      <p class="body">本仓库保存论文源、图与两支讲解视频。具体数字与完整的复现附录见 arXiv 版本。</p>
+    </section>
+
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>游珅 · 研究演示</span>
+      <a href="https://youshengithub.github.io/research-demos/zh.html">返回演示页 ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

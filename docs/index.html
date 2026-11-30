@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Agents drift. SyncPlan gives each of them an explicit synchronisation point and a correction step, so a small team stays on one shared state instead o">
+  <title>SyncPlan · Shen You</title>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="slate">
+  <header class="mast">
+    <nav class="wrap">
+      <a class="name" href="https://youshengithub.github.io/">Shen You <span>游珅</span></a>
+      <div class="links">
+        <a href="#video">Video</a><a href="#method">Method</a><a href="#results">Results</a>
+      </div>
+      <a class="lang" href="zh.html" hreflang="zh-Hans">中文</a>
+    </nav>
+    <section class="wrap hero">
+      <p class="kicker">Multi-agent LLM coordination · AAAI 2027 submission · arXiv:2608.01652</p>
+      <h1>SyncPlan: Long-Horizon LLM Coordination with Explicit Synchronization and Adaptive Correction</h1>
+      <p class="lead">Agents drift. SyncPlan gives each of them an explicit synchronisation point and a correction step, so a small team stays on one shared state instead of compounding small deviations.</p>
+      <p class="byline">arXiv:2608.01652 · AAAI 2027 submission, under review</p>
+      <div class="cta"><a class="btn primary" href="#video">Watch the explainer ↓</a><a class="btn" href="https://arxiv.org/abs/2608.01652">arXiv</a></div>
+    </section>
+  </header>
+  <main class="wrap">
+    <section id="video">
+      <h2><span class="num">01</span>Explainer</h2>
+      <figure>
+        <div class="video-frame">
+          <video controls playsinline preload="none" poster="media/syncplan.webp" aria-label="SyncPlan English explainer">
+            <source src="media/syncplan-en.mp4" type="video/mp4">
+            Your browser cannot play the video; download the <a href="media/syncplan-en.mp4">MP4 file</a>.
+          </video>
+        </div>
+        <figcaption>4K explainer with English narration: where multi-agent pipelines lose the thread, and what an explicit synchronisation point buys.</figcaption>
+      </figure>
+    </section>
+
+    <section id="method">
+      <h2><span class="num">02</span>Method</h2>
+            <p class="body">Synchronisation is a first-class object, not a convention.</p>
+      <div class="points">
+        <div><strong>Explicit shared state</strong><p>The team agrees on what is true before anyone acts on it.</p></div>
+        <div><strong>Synchronisation points</strong><p>Each agent keeps a point it can return to, so rollback does not require replaying the whole trace.</p></div>
+        <div><strong>Adaptive correction</strong><p>When a subtask drifts, the remaining plan is revised instead of being executed as written.</p></div>
+      </div>
+    </section>
+
+    <section id="results">
+      <h2><span class="num">03</span>Results</h2>
+      <div class="metrics">
+      <div class="metric"><b>Long horizon</b><span>drift is the failure mode</span></div>
+      <div class="metric"><b>Shared state</b><span>agreed before acting</span></div>
+      <div class="metric"><b>Correction</b><span>applied where drift happens</span></div>
+    </div>
+      <p class="body">Multi-agent pipelines built from LLM calls tend to work for a few steps and then fall apart: each agent conditions on its own local context, small deviations accumulate, and by the time the plan is obviously wrong it is too late to repair it. SyncPlan makes the shared state explicit so the failure is detected where it happens.</p>
+      <p class="body">This repository carries the paper source, the figures and the two explainers. The numbers and the full reproducibility supplement are in the arXiv version.</p>
+    </section>
+
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Shen You · Research demos</span>
+      <a href="https://youshengithub.github.io/research-demos/">Back to the demos ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
