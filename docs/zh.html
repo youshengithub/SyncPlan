@@ -77,25 +77,32 @@
     </section>
 
     <section id="results">
-      <div class="sec-head"><span class="num">05</span><h2>实验说明了什么</h2><p>数字均取自论文。</p></div>
+      <div class="sec-head"><span class="num">05</span><h2>实验说明了什么</h2><p>结果均取自论文原文，未做二次加工。</p></div>
       <table class="kv kv-wide">
           <tr><th>测试环境</th><td>Overcooked（公开）、王者荣耀（复杂长程）</td></tr>
           <tr><th>对比方法</th><td>LLM 协调器：一次性规划、多轮通信、固定间隔重规划</td></tr>
           <tr><th>指标</th><td>任务成功率、实际耗时</td></tr>
           <tr><th>训练</th><td>先 SFT，再做面向规划的 RL，稠密进度奖励加结果奖励</td></tr>
       </table>
-      <div class="tbl-stack">          <div class="tbl-wrap" style="margin-bottom:26px;">
-            <table class="tbl">
-              <caption>Coordination 布局，97 个回合。固定间隔重规划（4 或 8 FPS）是最直观的替代方案，结果直接崩掉。</caption>
-              <thead><tr><th>版本</th><th>成功率</th><th>重规划次数</th></tr></thead>
-              <tbody>
-            <tr><td>SyncPlan</td><td class="best">88.7% ± 3.2%</td><td>lowest</td></tr>
-            <tr><td>w/o staleness detector</td><td>82.3% ± 9.5%</td><td>never</td></tr>
-            <tr><td>Replan every 250 ms</td><td>23.5% ± 10.6%</td><td>high</td></tr>
-            <tr><td>Replan every 125 ms</td><td>23.5% ± 10.6%</td><td>highest</td></tr>
-              </tbody>
-            </table>
-          </div></div>
+      <div class="tbl-stack">
+        <figure class="ptab">
+          <a href="figures/tab1.webp" target="_blank" rel="noopener"><img src="figures/tab1.webp" alt="表 1" loading="lazy"></a>
+          <figcaption><b>表 1.</b> Overcooked 主实验，标准与动态设置。</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab2.webp" target="_blank" rel="noopener"><img src="figures/tab2.webp" alt="表 2" loading="lazy"></a>
+          <figcaption><b>表 2.</b> 《王者荣耀》：现成协调器与微调后的模型对比。</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab3.webp" target="_blank" rel="noopener"><img src="figures/tab3.webp" alt="表 3" loading="lazy"></a>
+          <figcaption><b>表 3.</b> Coordination 布局上跨训练范式的消融。</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab4.webp" target="_blank" rel="noopener"><img src="figures/tab4.webp" alt="表 4" loading="lazy"></a>
+          <figcaption><b>表 4.</b> 《王者荣耀》上的消融。</figcaption>
+        </figure>
+      </div>
+
       <div class="gallery" style="margin-top:30px;">
         <figure><img src="figures/entity_matrix_construction.png" alt="" loading="lazy"><figcaption>实体矩阵如何构建：把协调器的世界模型显式化，等待条件才有东西可对。</figcaption></figure>
         <figure><img src="figures/event_ratio.png" alt="" loading="lazy"><figcaption>王者荣耀运行中的事件分布 —— 固定间隔重规划为什么把预算花错了地方。</figcaption></figure>

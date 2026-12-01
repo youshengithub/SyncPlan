@@ -77,25 +77,32 @@
     </section>
 
     <section id="results">
-      <div class="sec-head"><span class="num">05</span><h2>What the experiments show</h2><p>All numbers from the manuscript.</p></div>
+      <div class="sec-head"><span class="num">05</span><h2>What the experiments show</h2><p>Results exactly as printed in the paper.</p></div>
       <table class="kv kv-wide">
           <tr><th>Benchmarks</th><td>Overcooked (public), Honor of Kings (complex, long-horizon)</td></tr>
           <tr><th>Baselines</th><td>LLM-based coordinators: one-shot planning, multi-round communication, fixed-interval replanning</td></tr>
           <tr><th>Metrics</th><td>Task success rate, wall-clock runtime</td></tr>
           <tr><th>Training</th><td>SFT, then planning-oriented RL with dense progress and outcome reward</td></tr>
       </table>
-      <div class="tbl-stack">          <div class="tbl-wrap" style="margin-bottom:26px;">
-            <table class="tbl">
-              <caption>Coordination layout, 97 episodes. Fixed-interval replanning (4 or 8 FPS) is the obvious alternative and it collapses.</caption>
-              <thead><tr><th>Variant</th><th>Success rate</th><th>Replans</th></tr></thead>
-              <tbody>
-            <tr><td>SyncPlan</td><td class="best">88.7% ± 3.2%</td><td>lowest</td></tr>
-            <tr><td>w/o staleness detector</td><td>82.3% ± 9.5%</td><td>never</td></tr>
-            <tr><td>Replan every 250 ms</td><td>23.5% ± 10.6%</td><td>high</td></tr>
-            <tr><td>Replan every 125 ms</td><td>23.5% ± 10.6%</td><td>highest</td></tr>
-              </tbody>
-            </table>
-          </div></div>
+      <div class="tbl-stack">
+        <figure class="ptab">
+          <a href="figures/tab1.webp" target="_blank" rel="noopener"><img src="figures/tab1.webp" alt="Table 1" loading="lazy"></a>
+          <figcaption><b>Table 1.</b> Main comparison on Overcooked, in standard and dynamic settings.</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab2.webp" target="_blank" rel="noopener"><img src="figures/tab2.webp" alt="Table 2" loading="lazy"></a>
+          <figcaption><b>Table 2.</b> Honor of Kings: off-the-shelf coordinators against the fine-tuned model.</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab3.webp" target="_blank" rel="noopener"><img src="figures/tab3.webp" alt="Table 3" loading="lazy"></a>
+          <figcaption><b>Table 3.</b> Ablation across training regimes on the Coordination layout.</figcaption>
+        </figure>
+        <figure class="ptab">
+          <a href="figures/tab4.webp" target="_blank" rel="noopener"><img src="figures/tab4.webp" alt="Table 4" loading="lazy"></a>
+          <figcaption><b>Table 4.</b> Ablation on Honor of Kings.</figcaption>
+        </figure>
+      </div>
+
       <div class="gallery" style="margin-top:30px;">
         <figure><img src="figures/entity_matrix_construction.png" alt="" loading="lazy"><figcaption>How the entity matrix is built: the coordinator's world model, made explicit enough to check waits against.</figcaption></figure>
         <figure><img src="figures/event_ratio.png" alt="" loading="lazy"><figcaption>Event distribution in the Honor of Kings runs — why fixed-interval replanning spends its budget in the wrong places.</figcaption></figure>
