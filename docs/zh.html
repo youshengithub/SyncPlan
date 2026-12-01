@@ -3,63 +3,115 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="智能体会漂移。SyncPlan 给每个 agent 一个显式的同步点和一个纠偏步骤，让一个小团队始终落在同一个共享状态上，而不是把小偏差越滚越大。">
-  <title>SyncPlan · Shen You</title>
+  <meta name="description" content="一组 LLM agent 会越走越散。SyncPlan 给每个 agent 一个明确的等待点，能检测死锁，并且只在剩余计划真的过期时才重新规划。">
+  <title>SyncPlan · 游珅</title>
   <link rel="stylesheet" href="assets/site.css">
 </head>
 <body class="slate">
   <header class="mast">
     <nav class="wrap">
-      <a class="name" href="https://youshengithub.github.io/">Shen You <span>游珅</span></a>
-      <div class="links">
-        <a href="#video">讲解视频</a><a href="#method">方法</a><a href="#results">结果</a>
-      </div>
+      <a class="name" href="https://youshengithub.github.io/zh/">游珅 <span>Shen You</span></a>
+      <div class="links"><a href="#video">视频</a><a href="#background">背景</a><a href="#method">方法</a><a href="#results">结果</a></div>
       <a class="lang" href="index.html" hreflang="en">English</a>
     </nav>
     <section class="wrap hero">
-      <p class="kicker">多智能体协作 · AAAI 2027 投稿 · arXiv:2608.01652</p>
+      <p class="kicker">AAAI 2027 投稿 · arXiv 2608.01652</p>
       <h1>SyncPlan: Long-Horizon LLM Coordination with Explicit Synchronization and Adaptive Correction</h1>
-      <p class="lead">智能体会漂移。SyncPlan 给每个 agent 一个显式的同步点和一个纠偏步骤，让一个小团队始终落在同一个共享状态上，而不是把小偏差越滚越大。</p>
-      <p class="byline">arXiv:2608.01652 · AAAI 2027 投稿，在审</p>
-      <div class="cta"><a class="btn primary" href="#video">观看讲解 ↓</a><a class="btn" href="https://arxiv.org/abs/2608.01652">arXiv</a></div>
+      <p class="lead">一组 LLM agent 会越走越散。SyncPlan 给每个 agent 一个明确的等待点，能检测死锁，并且只在剩余计划真的过期时才重新规划。</p>
+      <p class="byline">同上 · arXiv 预印本</p>
+      <div class="cta">
+        <a class="btn primary" href="#video">观看讲解 ↓</a>
+        <a class="btn" href="https://github.com/youshengithub/SyncPlan">Paper and source</a>
+        <a class="btn" href="https://arxiv.org/abs/2608.01652">arXiv</a>
+
+      </div>
     </section>
   </header>
+
   <main class="wrap">
     <section id="video">
-      <h2><span class="num">01</span>讲解视频</h2>
+      <div class="sec-head"><span class="num">01</span><h2>4K 讲解</h2><p>约四分钟，普通话旁白。</p></div>
       <figure>
         <div class="video-frame">
-          <video controls playsinline preload="none" poster="media/syncplan.webp" aria-label="SyncPlan 中文讲解视频">
+          <video controls playsinline preload="none" poster="media/syncplan.webp" aria-label="SyncPlan">
             <source src="media/syncplan-zh.mp4" type="video/mp4">
-            你的浏览器不支持 video 标签，可以直接下载 <a href="media/syncplan-zh.mp4">MP4 文件</a>。
+            你的浏览器不支持 video 标签，可以直接下载 <a href="media/syncplan-zh.mp4">MP4</a>.
           </video>
         </div>
-        <figcaption>4K 讲解（普通话旁白）：多智能体流水线在哪里丢掉主线，以及显式同步点能换来什么。</figcaption>
       </figure>
     </section>
 
-    <section id="method">
-      <h2><span class="num">02</span>方法</h2>
-            <p class="body">同步是一等对象，不是约定俗成。</p>
-      <div class="points">
-        <div><strong>显式共享状态</strong><p>在任何人据此行动之前，团队先就「什么是真的」达成一致。</p></div>
-        <div><strong>同步点</strong><p>每个 agent 保留一个可回到的点，回退不必重放整条轨迹。</p></div>
-        <div><strong>自适应纠偏</strong><p>子任务偏离时，修改剩余计划，而不是照原样执行到底。</p></div>
+    <section id="background">
+      <div class="sec-head"><span class="num">02</span><h2>难在哪</h2><p>论文要解决的问题。</p></div>
+      <div class="two-col">
+        <div>        <p class="body">多智能体流水线通常只有两个糟糕的选择。每步都重新问模型：适应性强，但延迟高，而且一旦 agent 不同步就会协调失败。只规划一次：每步零开销，但环境一变计划就过期。</p>
+        <p class="body">已有规划器把协调关系写在自然语言里 —— 「等队友到了再攻击」—— 运行时根本无法检查。于是 agent 要么提前动手，要么一直等，而这两种情况都不会被记成规划错误。</p></div>
+        <div class="callout">这里的同步是一等对象，思路借自操作系统：等待是对某个条件的原子操作，而不是提示词里的一句话。</div>
       </div>
     </section>
 
-    <section id="results">
-      <h2><span class="num">03</span>结果</h2>
-      <div class="metrics">
-      <div class="metric"><b>Long horizon</b><span>漂移才是失效主因</span></div>
-      <div class="metric"><b>Shared state</b><span>行动前先达成一致</span></div>
-      <div class="metric"><b>Correction</b><span>在偏离发生处施加</span></div>
-    </div>
-      <p class="body">由 LLM 调用搭起来的多智能体流水线往往能跑几步，然后崩掉：每个 agent 只依据自己的局部上下文做条件，小偏差不断累积，等到计划明显错了的时候，已经来不及修。SyncPlan 把共享状态显式化，让失败在发生处就被发现。</p>
-      <p class="body">本仓库保存论文源、图与两支讲解视频。具体数字与完整的复现附录见 arXiv 版本。</p>
+    <section id="method">
+      <div class="sec-head"><span class="num">03</span><h2>怎么做的</h2><p>规划一次、按显式等待执行、只在计划过期时纠偏。</p></div>
+      <figure class="fig-lg">
+        <img src="figures/acd_architecture.png" alt="SyncPlan: Long-Horizon LLM Coordination " loading="lazy">
+        <figcaption>整体架构：协作规划、带同步的运行时执行，以及自适应纠偏。</figcaption>
+      </figure>
+      <div class="steps" style="margin-top:22px;">
+<div class="step"><strong>一次规划，联合动作链</strong><p>中央协调器在一次调用中，把团队任务与当前状态变成每个 agent 的低层动作链。</p></div>
+<div class="step"><strong>运行时可检查的等待原语</strong><p>Wait_agents 等到另一个 agent 抵达里程碑；Wait_entity 等到环境实体满足条件。两者都能被机器检查。</p></div>
+<div class="step"><strong>死锁检测</strong><p>当等待关系成环时，执行器主动打破，而不是让整局超时。</p></div>
+<div class="step"><strong>计划过期检测</strong><p>一个轻量检查持续运行，只有剩余计划的某个假设不再成立时才触发重规划 —— 这正是运行开销接近零的原因。</p></div>
+      </div>
     </section>
 
+    <section id="case">
+      <div class="sec-head"><span class="num">04</span><h2>长什么样</h2><p></p></div>
+      <p class="body">一次协作回合：计划只生成一次，等待按顺序触发，出现偏离时只纠偏一次。</p>
+      <div class="case">
+        <div class="case-card ">
+          <div class="tagline"><span>案例</span><em>取自论文</em></div>
+          <img src="figures/case.png" alt="" loading="lazy">
+<div class="note">从左到右看：agent 行动、按里程碑等待，只有环境推翻计划的地方才触发重规划。</div>        </div>
+      </div>
+
+    </section>
+
+    <section id="results">
+      <div class="sec-head"><span class="num">05</span><h2>实验说明了什么</h2><p>数字均取自论文。</p></div>
+      <table class="kv kv-wide">
+          <tr><th>测试环境</th><td>Overcooked（公开）、王者荣耀（复杂长程）</td></tr>
+          <tr><th>对比方法</th><td>LLM 协调器：一次性规划、多轮通信、固定间隔重规划</td></tr>
+          <tr><th>指标</th><td>任务成功率、实际耗时</td></tr>
+          <tr><th>训练</th><td>先 SFT，再做面向规划的 RL，稠密进度奖励加结果奖励</td></tr>
+      </table>
+      <div class="tbl-stack">          <div class="tbl-wrap" style="margin-bottom:26px;">
+            <table class="tbl">
+              <caption>Coordination 布局，97 个回合。固定间隔重规划（4 或 8 FPS）是最直观的替代方案，结果直接崩掉。</caption>
+              <thead><tr><th>版本</th><th>成功率</th><th>重规划次数</th></tr></thead>
+              <tbody>
+            <tr><td>SyncPlan</td><td class="best">88.7% ± 3.2%</td><td>lowest</td></tr>
+            <tr><td>w/o staleness detector</td><td>82.3% ± 9.5%</td><td>never</td></tr>
+            <tr><td>Replan every 250 ms</td><td>23.5% ± 10.6%</td><td>high</td></tr>
+            <tr><td>Replan every 125 ms</td><td>23.5% ± 10.6%</td><td>highest</td></tr>
+              </tbody>
+            </table>
+          </div></div>
+      <div class="gallery" style="margin-top:30px;">
+        <figure><img src="figures/entity_matrix_construction.png" alt="" loading="lazy"><figcaption>实体矩阵如何构建：把协调器的世界模型显式化，等待条件才有东西可对。</figcaption></figure>
+        <figure><img src="figures/event_ratio.png" alt="" loading="lazy"><figcaption>王者荣耀运行中的事件分布 —— 固定间隔重规划为什么把预算花错了地方。</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="takeaways">
+      <div class="sec-head"><span class="num">06</span><h2>带走三点</h2><p>用大白话说。</p></div>
+      <div class="takeaways">
+        <div class="take"><b>耗时不到 0.7%</b><p>在参与对比的协调器里成功率最高，实际耗时只有它们的一小部分。</p></div>
+        <div class="take"><b>过期检测确实有用</b><p>去掉它掉 6.4 个点：盲目重规划比重规划得晚更糟。</p></div>
+        <div class="take"><b>频率不等于适应性</b><p>每 125 毫秒重规划一次只有 23.5%。重规划得更勤，并不等于更适应。</p></div>
+      </div>
+    </section>
   </main>
+
   <footer>
     <div class="wrap">
       <span>游珅 · 研究演示</span>
