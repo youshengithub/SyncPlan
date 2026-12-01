@@ -10,7 +10,7 @@ conditions on its own local context, small deviations accumulate, and by the tim
 too late to repair it. SyncPlan makes the shared state explicit — the agents agree on it before acting, each keeps
 a synchronisation point it can return to, and a correction step revises the remaining plan when a subtask drifts.
 
-**Project page:** [`docs/index.html`](docs/index.html) ·
+**Venue:** AAAI 2027 (accepted) · **Project page:** [`docs/index.html`](docs/index.html) ·
 **Paper:** [arXiv:2608.01652](https://arxiv.org/abs/2608.01652) ·
 **Video:** [中文讲解 4K](docs/media/syncplan-zh.mp4) · [English narration 4K](docs/media/syncplan-en.mp4)
 

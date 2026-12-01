@@ -8,7 +8,7 @@
 等到计划明显错了的时候已经来不及修。SyncPlan 把共享状态显式化 —— agent 在行动前先就共享状态达成一致，每个都保留一个
 可以回到的同步点，当子任务偏离时由纠偏步骤修改剩余计划。
 
-**项目主页：** [`docs/zh.html`](docs/zh.html) ·
+**会议：** AAAI 2027（已接收） · **项目主页：** [`docs/zh.html`](docs/zh.html) ·
 **论文：** [arXiv:2608.01652](https://arxiv.org/abs/2608.01652) ·
 **视频：** [中文讲解 4K](docs/media/syncplan-zh.mp4) · [English narration 4K](docs/media/syncplan-en.mp4)
 
