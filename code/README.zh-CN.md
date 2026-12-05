@@ -16,7 +16,7 @@
 
 | 目录 | 内容 |
 | --- | --- |
-| `pec/` | 协调器本体（内部代号 IPC director）：执行循环、动作链解析、死锁检测、等待评估、Overcooked 适配层、提示词模板，以及 SFT 数据采集入口 `run_distill.py`。 |
+| `syncplan/` | 协调器本体：执行循环、动作链解析、死锁检测、等待评估、Overcooked 适配层、提示词模板，以及 SFT 数据采集入口 `run_distill.py`。 |
 | `rl/` | `llm_chain_rl`：GRPO 管线——带 LoRA 热切换的 vLLM 推理、rollout/reward/train 编排器、reward 接口（桩实现与六分量实现）、Gradio 看板。 |
 | `training/` | LLaMA-Factory 的 LoRA SFT 脚本、训练配置、论文所用 4939 条 SFT 样本，以及适配器评测脚本。 |
 | `launcher/` | 面向"多机共享同一文件系统"场景的 LLaMA-Factory 分布式训练启动器。 |
@@ -24,15 +24,15 @@
 ## 环境要求
 
 - Python 3.10+
-- `pec/`：`pip install -r pec/requirements.txt`，纯 CPU，但需要一个 OpenAI 兼容的 LLM 服务
-- `pec/` 数据采集（可选）：`pip install gym==0.26.2`，另需 Adaptive-ToM 代码库里的 `overcooked_ai_py`
+- `syncplan/`：`pip install -r syncplan/requirements.txt`，纯 CPU，但需要一个 OpenAI 兼容的 LLM 服务
+- `syncplan/` 数据采集（可选）：`pip install gym==0.26.2`，另需 Adaptive-ToM 代码库里的 `overcooked_ai_py`
   与轻量适配层 `overcooked_env`；用 `OVERCOOKED_ROOT` 指向同时包含两者的目录。
 - `rl/`：`pip install -r rl/requirements.txt`，需要 GPU、CUDA 12.x、vLLM 与 DeepSpeed
 - `training/`：执行 `./install.sh` 用 `uv` 建一个装了 LLaMA-Factory 的虚拟环境
 
 ## 配置
 
-`pec/configs/overcooked.yaml` 指向 LLM 服务，关键三项：
+`syncplan/configs/overcooked.yaml` 指向 LLM 服务，关键三项：
 
 ```yaml
 model_name: "gemini/gemini-3.5-flash"
@@ -47,7 +47,7 @@ api_base_url: "http://localhost:8000/v1"
 ### 1. 采集 SFT 数据
 
 ```bash
-cd pec
+cd syncplan
 python run_distill.py --layout symmetric_room --num_episodes 3000 --output_dir ../runs/sft
 ```
 
@@ -84,7 +84,7 @@ python3 -m llm_chain_rl.orchestrator.main   # rollout → reward → train → �
 ### 4. 评测
 
 ```bash
-bash pec/eia/offline_evaluator/run.sh <experiment_dir> [--max_episodes N]
+bash syncplan/eia/offline_evaluator/run.sh <experiment_dir> [--max_episodes N]
 ```
 
 逐步评估每个智能体的动作链可行性，并把结果转成可训练的张量。

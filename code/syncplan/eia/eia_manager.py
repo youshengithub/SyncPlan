@@ -40,7 +40,7 @@ from eia.e_matrix_utils import (
 
 if TYPE_CHECKING:
     from adapters.state_base import StateBase
-    from core.agent import IPCAgent
+    from core.agent import SyncPlanAgent
     from adapters.base import EnvAdapter
 
 logger = logging.getLogger(__name__)
@@ -613,8 +613,8 @@ class EIAManager:
             neural_path = eia_cfg.get("neural_model_path", model_path)
             if neural_path:
                 if not os.path.isabs(neural_path):
-                    ipc_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-                    neural_path = os.path.join(ipc_root, neural_path)
+                    syncplan_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+                    neural_path = os.path.join(syncplan_root, neural_path)
                 if os.path.exists(neural_path):
                     try:
                         neural_model = OnnxNeuralEIAModel(neural_path)
@@ -627,8 +627,8 @@ class EIAManager:
             # 经典 ML 模式
             if model_path:
                 if not os.path.isabs(model_path):
-                    ipc_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-                    model_path = os.path.join(ipc_root, model_path)
+                    syncplan_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+                    model_path = os.path.join(syncplan_root, model_path)
                 meta_path = os.path.join(model_path, "eia_metadata.json")
                 if os.path.exists(meta_path):
                     try:
@@ -700,7 +700,7 @@ class EIAManager:
     def check(
         self,
         state: Any,
-        agents: List["IPCAgent"],
+        agents: List["SyncPlanAgent"],
         adapter: "EnvAdapter",
     ) -> tuple:
         """
@@ -776,7 +776,7 @@ class EIAManager:
 
     def build_E_matrix_per_agent(
         self,
-        agents: List["IPCAgent"],
+        agents: List["SyncPlanAgent"],
         adapter: "EnvAdapter",
     ) -> dict:
         """
@@ -817,7 +817,7 @@ class EIAManager:
 
     def build_E_matrix(
         self,
-        agents: List["IPCAgent"],
+        agents: List["SyncPlanAgent"],
         adapter: "EnvAdapter",
     ) -> tuple:
         """

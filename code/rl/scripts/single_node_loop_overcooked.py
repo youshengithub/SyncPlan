@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""单机循环 rollout + 训练（Overcooked IPC Director 版本）。
+"""单机循环 rollout + 训练（Overcooked SyncPlan Director 版本）。
 
 每轮迭代:
   1. python3 experiments/batch_rollout_grpo.py ...  →  grpo_data.jsonl
@@ -104,7 +104,7 @@ DEFAULTS = {
     "reward_config":   str(OVERCOOKED_DIR / "experiments" / "overcooked_reward_config.yaml"),
     "zero_shot":       False,
     "use_training_instruction": True,   # 默认与 SFT 训练保持一致
-    "env_fragments":   str(OVERCOOKED_DIR / "../../IPC/prompts/overcooked/env_fragments_state_only.yaml"),
+    "env_fragments":   str(OVERCOOKED_DIR / "../../SyncPlan/prompts/overcooked/env_fragments_state_only.yaml"),
     "temperature":     0.9,             # LLM 采样温度，GRPO rollout 建议 0.7~1.0
     # 训练
     "base_model":        "/path/to/workspace/models/sftv3_merged_qwen25_7b",
@@ -181,7 +181,7 @@ def parse_args() -> argparse.Namespace:
     g.add_argument("--rollouts-per-seed", type=int, default=DEFAULTS["rollouts_per_seed"],
                    help="每个种子运行的局数")
     g.add_argument("--workers",        type=int, default=DEFAULTS["workers"],
-                   help="并发数（ipc_director 调 LLM，不宜过高）")
+                   help="并发数（syncplan_director 调 LLM，不宜过高）")
     g.add_argument("--layout",         default=DEFAULTS["layout"],
                    help="布局名称（symmetric_room / simple / random0 等）")
     g.add_argument("--dynamic-events", action="store_true",
@@ -937,7 +937,7 @@ def main():
     log = Logger(run_dir / "loop.log")
 
     log("============================================================")
-    log("单机循环 rollout + 训练（Overcooked IPC Director 版）")
+    log("单机循环 rollout + 训练（Overcooked SyncPlan Director 版）")
     log("============================================================")
     log(f"RUN_ID         = {args.run_id}")
     log(f"TOTAL_ITERS    = {args.total_iters}")

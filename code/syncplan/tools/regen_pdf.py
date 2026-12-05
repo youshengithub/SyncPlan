@@ -6,10 +6,10 @@ from visualize_chains import (load_chain_log, load_step_history, build_chains,
                                render_chains_pdf, generate_chains_from_history)
 
 result_dir = sys.argv[1] if len(sys.argv) > 1 else \
-    '/path/to/workspace/Adaptive-ToM/overcooked/results/full_replan_40step/ipc_director_vs_ipc_director_qwen3-4b/0'
+    '/path/to/workspace/Adaptive-ToM/overcooked/results/full_replan_40step/syncplan_director_vs_syncplan_director_qwen3-4b/0'
 
 # Load step history (.json or .jsonl)
-for ext in ['ipc_step_history.json', 'ipc_step_history.jsonl']:
+for ext in ['syncplan_step_history.json', 'syncplan_step_history.jsonl']:
     step_path = os.path.join(result_dir, ext)
     if os.path.exists(step_path):
         break

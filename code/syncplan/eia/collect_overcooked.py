@@ -6,7 +6,7 @@ Collects EIA training data by invoking Adaptive-ToM ``main.py`` per episode.
 Supports parallel execution via ``--workers N``.
 
 Usage:
-    cd /path/to/workspace/IPC/eia
+    cd /path/to/workspace/SyncPlan/eia
 
     # 4 parallel workers, 100 episodes
     python collect_overcooked.py --num_episodes 100 --workers 4
@@ -84,7 +84,7 @@ class OvercookedCollector(EIACollectorBase):
     def get_result_dir(self, args):
         return os.path.join(
             ADAPTIVE_TOM_ROOT, "results", args.exp_name,
-            f"ipc_director_vs_ipc_director_{args.model_name}",
+            f"syncplan_director_vs_syncplan_director_{args.model_name}",
         )
 
     def run_episode(self, args_dict, pid):

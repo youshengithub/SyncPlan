@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Temporary trainer for IPC Pipeline pkl outputs.
+"""Temporary trainer for SyncPlan Pipeline pkl outputs.
 
-Reads ``ipc_output/*.pkl`` directly and trains ``eia.model.EIAMultiAgent``.
+Reads ``syncplan_output/*.pkl`` directly and trains ``eia.model.EIAMultiAgent``.
 This script is intentionally self-contained and does not require converting to
 ``construct_data.py``'s older .pt format first.
 """
@@ -24,14 +24,14 @@ import torch.nn as nn
 from torch.utils.data import DataLoader, Dataset, Subset, WeightedRandomSampler
 
 # Make ``from eia.model`` work when the script is launched directly.
-IPC_ROOT = Path(__file__).resolve().parents[2]
-if str(IPC_ROOT) not in sys.path:
-    sys.path.insert(0, str(IPC_ROOT))
+SYNCPLAN_ROOT = Path(__file__).resolve().parents[2]
+if str(SYNCPLAN_ROOT) not in sys.path:
+    sys.path.insert(0, str(SYNCPLAN_ROOT))
 
 from eia.model import EIAMultiAgent  # noqa: E402
 
 
-class IPCPklFrameDataset(Dataset):
+class SyncPlanPklFrameDataset(Dataset):
     """Flatten event-level pkl files into frame-level samples."""
 
     def __init__(self, pkl_dir: str, *, max_samples: int = 0) -> None:
@@ -251,7 +251,7 @@ def _stats_of_tensor(arr: np.ndarray) -> Dict[str, Any]:
 
 
 def assess_data_quality(
-    base_dataset: "IPCPklFrameDataset",
+    base_dataset: "SyncPlanPklFrameDataset",
     train_idx: Sequence[int],
     train_labels: Sequence[int],
     *,
@@ -467,8 +467,8 @@ def unwrap(model: nn.Module) -> nn.Module:
 
 
 def parse_args() -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Train EIAMultiAgent from IPC pkl directory")
-    p.add_argument("--pkl-dir", required=True, help="ipc_output directory containing *.pkl")
+    p = argparse.ArgumentParser(description="Train EIAMultiAgent from SyncPlan pkl directory")
+    p.add_argument("--pkl-dir", required=True, help="syncplan_output directory containing *.pkl")
     p.add_argument("--output-dir", required=True, help="directory to save checkpoint and metrics")
     p.add_argument("--epochs", type=int, default=20)
     p.add_argument("--batch-size", type=int, default=128)
@@ -696,7 +696,7 @@ def main() -> int:
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    dataset = IPCPklFrameDataset(args.pkl_dir, max_samples=args.max_samples)
+    dataset = SyncPlanPklFrameDataset(args.pkl_dir, max_samples=args.max_samples)
     labels = dataset.labels
     label_dist = Counter(labels)
     train_idx, val_idx = stratified_split(labels, args.val_ratio, args.seed)
@@ -746,7 +746,7 @@ def main() -> int:
     )
 
     print("=" * 72)
-    print("Temporary IPC EIA training")
+    print("Temporary SyncPlan EIA training")
     print("=" * 72)
     print(f"pkl_dir:        {args.pkl_dir}")
     print(f"output_dir:     {out_dir}")
@@ -826,7 +826,7 @@ def main() -> int:
     with torch.no_grad():
         final_val = run_epoch(model, val_loader, criterion, optimizer, device, train=False)
 
-    ckpt_path = out_dir / "ipc_eia_temp_model.pt"
+    ckpt_path = out_dir / "syncplan_eia_temp_model.pt"
     torch.save({
         "model_state_dict": unwrap(model).state_dict(),
         "model_config": {"L_max": 10, "N_max": 70, "M": 16, "K_max": 10, "num_classes": 3,
@@ -837,7 +837,7 @@ def main() -> int:
         "label_distribution": dict(label_dist),
     }, ckpt_path)
 
-    metrics_path = out_dir / "ipc_eia_temp_metrics.json"
+    metrics_path = out_dir / "syncplan_eia_temp_metrics.json"
     with open(metrics_path, "w", encoding="utf-8") as f:
         json.dump({
             "args": vars(args),

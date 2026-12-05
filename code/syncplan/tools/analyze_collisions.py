@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Analyze IPC step history to find steps where both players are sent to the same location
+Analyze SyncPlan step history to find steps where both players are sent to the same location
 or assigned to interact with the same facility in the same loop iteration.
 """
 import json
@@ -8,11 +8,11 @@ import re
 import sys
 
 result_dir = sys.argv[1] if len(sys.argv) > 1 else \
-    '/path/to/workspace/Adaptive-ToM/overcooked/results/full_replan_40step/ipc_director_vs_ipc_director_qwen3-4b/0'
+    '/path/to/workspace/Adaptive-ToM/overcooked/results/full_replan_40step/syncplan_director_vs_syncplan_director_qwen3-4b/0'
 
 # Load step history
 import os
-for ext in ['ipc_step_history.json', 'ipc_step_history.jsonl']:
+for ext in ['syncplan_step_history.json', 'syncplan_step_history.jsonl']:
     step_path = os.path.join(result_dir, ext)
     if os.path.exists(step_path):
         break

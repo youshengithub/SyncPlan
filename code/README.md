@@ -19,7 +19,7 @@ followed by planning-oriented RL with dense task progress and outcome-level exec
 
 | Directory | What it is |
 | --- | --- |
-| `pec/` | The coordinator (internally the "IPC director"): execution loop, chain parser, deadlock detector, wait evaluator, Overcooked adapter, prompt templates, and `run_distill.py`, the SFT data collection entry. |
+| `syncplan/` | The coordinator: execution loop, chain parser, deadlock detector, wait evaluator, Overcooked adapter, prompt templates, and `run_distill.py`, the SFT data collection entry. |
 | `rl/` | `llm_chain_rl`: the GRPO pipeline — vLLM inference with LoRA hot-swap, rollout/reward/train orchestrator, reward interfaces (stub plus the six-component implementation), and a Gradio dashboard. |
 | `training/` | LLaMA-Factory LoRA SFT scripts, training config, the 4.9 K-sample SFT set used for the reported runs, and adapter evaluation scripts. |
 | `launcher/` | A distributed launcher that drives LLaMA-Factory training across machines sharing one filesystem. |
@@ -27,8 +27,8 @@ followed by planning-oriented RL with dense task progress and outcome-level exec
 ## Requirements
 
 - Python 3.10+
-- `pec/`: `pip install -r pec/requirements.txt` — CPU only, but needs an OpenAI-compatible LLM endpoint
-- `pec/` data collection (optional): `pip install gym==0.26.2`, plus `overcooked_ai_py` and the thin
+- `syncplan/`: `pip install -r syncplan/requirements.txt` — CPU only, but needs an OpenAI-compatible LLM endpoint
+- `syncplan/` data collection (optional): `pip install gym==0.26.2`, plus `overcooked_ai_py` and the thin
   `overcooked_env` adapter that ship with the Adaptive-ToM codebase. Point `OVERCOOKED_ROOT` at the directory
   that contains both packages.
 - `rl/`: `pip install -r rl/requirements.txt` — GPU, CUDA 12.x, vLLM and DeepSpeed
@@ -36,7 +36,7 @@ followed by planning-oriented RL with dense task progress and outcome-level exec
 
 ## Configuration
 
-`pec/configs/overcooked.yaml` points at the LLM endpoint. Three fields matter:
+`syncplan/configs/overcooked.yaml` points at the LLM endpoint. Three fields matter:
 
 ```yaml
 model_name: "gemini/gemini-3.5-flash"
@@ -51,7 +51,7 @@ api_base_url: "http://localhost:8000/v1"
 ### 1. Collect SFT data
 
 ```bash
-cd pec
+cd syncplan
 python run_distill.py --layout symmetric_room --num_episodes 3000 --output_dir ../runs/sft
 ```
 
@@ -91,7 +91,7 @@ efficiency, deadlock, replan frequency, tactical advantage, schema compliance); 
 ### 4. Evaluation
 
 ```bash
-bash pec/eia/offline_evaluator/run.sh <experiment_dir> [--max_episodes N]
+bash syncplan/eia/offline_evaluator/run.sh <experiment_dir> [--max_episodes N]
 ```
 
 Scores each step's per-agent chain for feasibility and converts the result into training-ready tensors.

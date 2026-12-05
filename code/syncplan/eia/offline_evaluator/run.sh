@@ -6,8 +6,8 @@
 #   bash run.sh <experiment_dir> [--max_episodes N] [--model MODEL]
 #
 # 示例:
-#   bash run.sh /path/to/workspace/Adaptive-ToM/overcooked/results/v11/ipc_director_vs_ipc_director_qwen3.5-397b-a17b
-#   bash run.sh /path/to/workspace/Adaptive-ToM/overcooked/results/v11/ipc_director_vs_ipc_director_qwen3.5-397b-a17b --max_episodes 3
+#   bash run.sh /path/to/workspace/Adaptive-ToM/overcooked/results/v11/syncplan_director_vs_syncplan_director_qwen3.5-397b-a17b
+#   bash run.sh /path/to/workspace/Adaptive-ToM/overcooked/results/v11/syncplan_director_vs_syncplan_director_qwen3.5-397b-a17b --max_episodes 3
 #
 # 步骤:
 #   1. 运行 evaluate.py — 调用 LLM 评估每步每 agent 的任务链可行性
@@ -47,5 +47,5 @@ echo "════════════════════════�
 echo "  训练数据: $EXP_DIR/eia_train_data_offline.pt"
 echo ""
 echo "  训练命令:"
-echo "    cd /path/to/workspace/IPC/eia"
+echo "    cd /path/to/workspace/SyncPlan/eia"
 echo "    python train.py --data $EXP_DIR/eia_train_data_offline.pt --L_max 16 --N_max 20 --M 2 --save $EXP_DIR/eia_model_offline.pt"

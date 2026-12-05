@@ -5,7 +5,7 @@ test_adapter_seen.py — 只测 LoRA adapter 在训练见过的 4 个 layout 上
 训练数据覆盖的 layout（各 ~1000-1400 条）：
   simple(1424) / symmetric_room(1240) / random0(1205) / random1(1070)
 
-与 test_adapter.py 完全同源：复用 pec 的 _run_one_episode，同样的
+与 test_adapter.py 完全同源：复用 syncplan 的 _run_one_episode，同样的
 seed 起点（90000）、horizon=100、同一份 LoRA adapter，保证 4 个 layout
 之间的数字可直接横向比较。
 
@@ -20,9 +20,9 @@ import sys
 import time
 from collections import Counter
 
-PEC_ROOT = "/path/to/workspace/pec"
-if PEC_ROOT not in sys.path:
-    sys.path.insert(0, PEC_ROOT)
+SYNCPLAN_ROOT = "/path/to/workspace/syncplan"
+if SYNCPLAN_ROOT not in sys.path:
+    sys.path.insert(0, SYNCPLAN_ROOT)
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer

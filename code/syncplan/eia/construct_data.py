@@ -102,7 +102,7 @@ def parse_args():
         "experiment_dir",
         type=str,
         help="Path to experiment directory containing numbered run folders "
-             "(e.g. .../ipc_director_vs_ipc_director_qwen3.5-397b-a17b)",
+             "(e.g. .../syncplan_director_vs_syncplan_director_qwen3.5-397b-a17b)",
     )
     parser.add_argument("--L_max", type=int, default=8,
                         help="Max chain length for padding (default: 8)")
@@ -612,7 +612,7 @@ def main_hok(args):
 
     # --- Print train.py command ---
     print(f"\n  To train:")
-    print(f"    cd /path/to/workspace/IPC/eia")
+    print(f"    cd /path/to/workspace/SyncPlan/eia")
     print(f"    python train.py --data {output_path} --L_max {L_max} --N_max {N_max} --M {M}")
     print()
 
@@ -1842,7 +1842,7 @@ def main():
 
     # --- Print train.py command ---
     print(f"\n  To train:")
-    print(f"    cd /path/to/workspace/IPC/eia")
+    print(f"    cd /path/to/workspace/SyncPlan/eia")
     print(f"    python train.py --data {output_path} --L_max {L_max} --N_max {N_max} --M {M} --save {exp_dir / 'eia_model.pt'}")
     print()
 

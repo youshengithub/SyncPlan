@@ -5,7 +5,7 @@ Overcooked SFT 蒸馏 —— 手写正样本测试脚本。
 验证整条流水线（解析 → 校验 → 同步执行 → 计分）是否能产生 success=True。
 
 用法：
-    cd /path/to/workspace/IPC && python test_handcrafted.py --layout simple
+    cd /path/to/workspace/SyncPlan && python test_handcrafted.py --layout simple
 
 会输出：
     1) 当前 layout 的 ASCII 网格（含设施位置 / 玩家初始位置）
@@ -22,12 +22,12 @@ import logging
 import os
 import sys
 
-# 顶层启动器：把 IPC 根目录加入 sys.path
+# 顶层启动器：把 SyncPlan 根目录加入 sys.path
 _HERE = os.path.dirname(os.path.abspath(__file__))
-_IPC_ROOT = _HERE
-if _IPC_ROOT not in sys.path:
-    sys.path.insert(0, _IPC_ROOT)
-_ADAPTIVE_TOM_ROOT = os.path.abspath(os.path.join(_IPC_ROOT, "..", "Adaptive-ToM"))
+_SYNCPLAN_ROOT = _HERE
+if _SYNCPLAN_ROOT not in sys.path:
+    sys.path.insert(0, _SYNCPLAN_ROOT)
+_ADAPTIVE_TOM_ROOT = os.path.abspath(os.path.join(_SYNCPLAN_ROOT, "..", "Adaptive-ToM"))
 if _ADAPTIVE_TOM_ROOT not in sys.path:
     sys.path.insert(0, _ADAPTIVE_TOM_ROOT)
 _ADAPTIVE_TOM_OVERCOOKED = os.path.join(_ADAPTIVE_TOM_ROOT, "overcooked")

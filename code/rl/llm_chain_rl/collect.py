@@ -173,9 +173,9 @@ def _run_abs_grpo_backend(args: argparse.Namespace, work_dir: Path) -> int:
     env.setdefault("LLM_CHAIN_RL_LLM_URL", args.llm_url)
     env.setdefault("RULE_GEN_LLM_MODEL", args.model)
     env.setdefault("RULE_GEN_MODE", "llm")
-    # 剧本模式开关：on → 不设（config_ipc 默认 True）；off → "false"
+    # 剧本模式开关：on → 不设（默认 True）；off → "false"
     if args.script_target == "off":
-        env["IPC_ENABLE_SCRIPT_TARGET"] = "false"
+        env["SYNCPLAN_ENABLE_SCRIPT_TARGET"] = "false"
     try:
         proc = subprocess.run(cmd, env=env, timeout=args.timeout, text=True)
     except subprocess.TimeoutExpired:
@@ -229,7 +229,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--loop-temperature", type=float, default=None,
                         help="loop 采样温度。默认不注入（loop 用 llm_runtime.py 固定 0.1）；设 0 全链路 greedy")
     parser.add_argument("--debug-mode", choices=["detail", "normal", "off"], default=os.environ.get("DEBUG_MODE_LEVEL", "normal"))
-    parser.add_argument("--script-target", choices=["on", "off"], default=os.environ.get("IPC_ENABLE_SCRIPT_TARGET", "on"),
+    parser.add_argument("--script-target", choices=["on", "off"], default=os.environ.get("SYNCPLAN_ENABLE_SCRIPT_TARGET", "on"),
                         help="敌方剧本控制: on=下发敌方指令(剧本模式), off=跳过敌方指令(真实模式)")
     args = parser.parse_args(argv)
 

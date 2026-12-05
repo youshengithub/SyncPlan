@@ -4,11 +4,11 @@ Overcooked SFT 蒸馏批量入口（顶层启动器）。
 CLI 示例：
 
     # 单布局
-    cd /path/to/workspace/IPC && python run_distill.py \
+    cd /path/to/workspace/SyncPlan && python run_distill.py \
         --layout simple --num_episodes 1000 --output_dir /path/to/workspace/Overcooked_exp/sft_data
 
     # 所有布局各 3000 条
-    cd /path/to/workspace/IPC && python run_distill.py \
+    cd /path/to/workspace/SyncPlan && python run_distill.py \
         --layout all --num_episodes 3000 --output_dir /path/to/workspace/Overcooked_exp/sft_data
 
 参数：
@@ -19,7 +19,7 @@ CLI 示例：
     --max_wait_steps      单条 wait 指令最大等待步数（默认 100）
     --workers             并发 worker 数（默认 12）
     --output_dir          SFT 输出目录
-    --config              IPC overcooked.yaml 路径（可选，默认相对本文件解析）
+    --config              SyncPlan overcooked.yaml 路径（可选，默认相对本文件解析）
     --max_attempts        每个 episode_id 上限尝试次数（避免 LLM 抽风导致死循环；默认 3）
     --target              "valid" | "attempts"  停止条件：
                             valid     = 达到 num_episodes 条**成功**样本（默认）
@@ -41,11 +41,11 @@ from typing import Any, Dict, List, Optional
 
 import yaml
 
-# 让 IPC 根目录可 import core / adapters / eia
+# 让 SyncPlan 根目录可 import core / adapters / eia
 _HERE = os.path.dirname(os.path.abspath(__file__))
-_IPC_ROOT = _HERE
-if _IPC_ROOT not in sys.path:
-    sys.path.insert(0, _IPC_ROOT)
+_SYNCPLAN_ROOT = _HERE
+if _SYNCPLAN_ROOT not in sys.path:
+    sys.path.insert(0, _SYNCPLAN_ROOT)
 
 # Overcooked 环境（提供 overcooked_env 与 overcooked_ai_py）
 # 解析顺序：OVERCOOKED_ROOT（直接指向 Adaptive-ToM 根）> WORKSPACE_ROOT 下的
@@ -55,8 +55,8 @@ _overcooked_candidates = [
     os.environ.get("OVERCOOKED_ROOT", ""),
     os.path.join(_WORKSPACE_ROOT, "Adaptive-ToM"),
     os.path.join(_WORKSPACE_ROOT, "adaptive-tom"),
-    os.path.abspath(os.path.join(_IPC_ROOT, "..", "Adaptive-ToM")),
-    os.path.abspath(os.path.join(_IPC_ROOT, "..", "adaptive-tom")),
+    os.path.abspath(os.path.join(_SYNCPLAN_ROOT, "..", "Adaptive-ToM")),
+    os.path.abspath(os.path.join(_SYNCPLAN_ROOT, "..", "adaptive-tom")),
 ]
 _ADAPTIVE_TOM_ROOT = next(
     (c for c in _overcooked_candidates if c and os.path.isdir(c)),
@@ -485,7 +485,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--workers", type=int, default=12)
     parser.add_argument("--output_dir", type=str, required=True)
     parser.add_argument("--config", type=str, default=None,
-                        help="IPC/configs/overcooked.yaml path (default auto)")
+                        help="SyncPlan/configs/overcooked.yaml path (default auto)")
     parser.add_argument("--max_attempts", type=int, default=3,
                         help="per-episode-id retry cap on transient errors")
     parser.add_argument(
@@ -545,7 +545,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     # 加载 prompt：给 LLM 的包含 few-shot 示例（提高生成质量），
     # SFT 训练数据中保存的 instruction 是不含示例的 base prompt
-    env_fragments_path = os.path.join(_IPC_ROOT, "prompts", "overcooked", "env_fragments.yaml")
+    env_fragments_path = os.path.join(_SYNCPLAN_ROOT, "prompts", "overcooked", "env_fragments.yaml")
     with open(env_fragments_path, "r", encoding="utf-8") as f:
         _frag_data = yaml.safe_load(f) or {}
     _base_prompt = _frag_data.get("distill_system_prompt_base", "")

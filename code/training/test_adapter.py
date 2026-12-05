@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-test_adapter.py — 用 pec 的真实执行器检验 LoRA adapter 的 chain 生成质量。
+test_adapter.py — 用 syncplan 的真实执行器检验 LoRA adapter 的 chain 生成质量。
 
 设计：
-  - 完全复用 pec/run_distill.py 的 _run_one_episode（环境随机化、build_input、
+  - 完全复用 syncplan/run_distill.py 的 _run_one_episode（环境随机化、build_input、
     EpisodeRunner 解析执行、失败分类全部原样），只把 GeminiOpenAIClient
     换成本地 Qwen2.5-7B(+LoRA) 客户端，接口保持一致（.chat(system, user) / .model_name）。
   - 四个测试组：
@@ -25,9 +25,9 @@ import sys
 import time
 from collections import Counter
 
-PEC_ROOT = "/path/to/workspace/pec"
-if PEC_ROOT not in sys.path:
-    sys.path.insert(0, PEC_ROOT)
+SYNCPLAN_ROOT = "/path/to/workspace/syncplan"
+if SYNCPLAN_ROOT not in sys.path:
+    sys.path.insert(0, SYNCPLAN_ROOT)
 
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer

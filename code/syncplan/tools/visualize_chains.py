@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-IPC Action Chain Visualizer
+SyncPlan Action Chain Visualizer
 ============================
-Reads chain_log.jsonl and ipc_step_history.jsonl from an experiment directory,
+Reads chain_log.jsonl and syncplan_step_history.jsonl from an experiment directory,
 and generates a beautiful PDF showing:
   - Each agent's action chains as vertical sequences of boxes
   - Done steps in solid color, failed steps in red, cancelled steps in grey
@@ -13,7 +13,7 @@ Usage:
     python visualize_chains.py <result_dir> [--output <output.pdf>]
 
 Example:
-    python visualize_chains.py results/ipc_100step_v2/.../0/
+    python visualize_chains.py results/syncplan_100step_v2/.../0/
 """
 
 import json
@@ -48,7 +48,7 @@ def load_chain_log(path: str) -> List[Dict]:
     return entries
 
 def load_step_history(path: str) -> List[Dict]:
-    """Load ipc_step_history.jsonl."""
+    """Load syncplan_step_history.jsonl."""
     entries = []
     with open(path, "r", encoding="utf-8") as f:
         for line in f:
@@ -84,7 +84,7 @@ def build_chains(chain_log: List[Dict]) -> Dict[str, ActionChain]:
     
     Supports two data formats:
     1. Legacy format: "actions", "step" event, "complete" event
-    2. IPCAgent format: "subtasks", "subtask_done" event, "chain_complete" event
+    2. SyncPlanAgent format: "subtasks", "subtask_done" event, "chain_complete" event
     """
     chains: Dict[str, ActionChain] = {}
 
@@ -96,7 +96,7 @@ def build_chains(chain_log: List[Dict]) -> Dict[str, ActionChain]:
         cid = entry.get("chain_id", "")
 
         if event == "create":
-            # Support both "actions" (legacy) and "subtasks" (IPCAgent) field names
+            # Support both "actions" (legacy) and "subtasks" (SyncPlanAgent) field names
             actions = entry.get("subtasks") or entry.get("actions") or []
             # Use first subtask as goal if no explicit goal
             goal = entry.get("goal", "")
@@ -131,7 +131,7 @@ def build_chains(chain_log: List[Dict]) -> Dict[str, ActionChain]:
                 })
 
         elif event == "subtask_done":
-            # IPCAgent format: a subtask was completed and popped
+            # SyncPlanAgent format: a subtask was completed and popped
             if cid in chains:
                 subtask_name = entry.get("subtask", "")
                 step_num = entry.get("step", 0)
@@ -445,7 +445,7 @@ def render_chains_pdf(chains: Dict[str, ActionChain],
 
         # Title — compact, at very top
         title_y = total_h - LEGEND_H - 0.1
-        ax.text(total_w / 2, title_y, "IPC Action Chains",
+        ax.text(total_w / 2, title_y, "SyncPlan Action Chains",
                 ha="center", va="center", fontsize=11, fontweight="bold",
                 color="#333333")
 
@@ -566,7 +566,7 @@ def render_chains_pdf(chains: Dict[str, ActionChain],
         ax.set_xlim(0, 10)
         ax.set_ylim(0, 7)
 
-        ax.text(5, 6.5, "IPC Action Chain Summary", ha="center", va="center",
+        ax.text(5, 6.5, "SyncPlan Action Chain Summary", ha="center", va="center",
                 fontsize=16, fontweight="bold")
 
         # Compute summary stats
@@ -847,7 +847,7 @@ def generate_chains_from_history(step_history: List[Dict]) -> List[Dict]:
 # ============================================================
 
 def main():
-    parser = argparse.ArgumentParser(description="IPC Action Chain Visualizer")
+    parser = argparse.ArgumentParser(description="SyncPlan Action Chain Visualizer")
     parser.add_argument("result_dir", help="Path to experiment result directory")
     parser.add_argument("--output", "-o", default=None, help="Output PDF path")
     parser.add_argument("--agent-names", nargs="+", default=["Player 1", "Player 2"])
@@ -857,7 +857,7 @@ def main():
 
     # Find files
     chain_log_path = os.path.join(result_dir, "chain_log.jsonl")
-    step_history_path = os.path.join(result_dir, "ipc_step_history.jsonl")
+    step_history_path = os.path.join(result_dir, "syncplan_step_history.jsonl")
 
     if not os.path.exists(step_history_path):
         print(f"❌ Error: {step_history_path} not found")

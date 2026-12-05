@@ -1,5 +1,5 @@
 """
-IPC Agent — Per-Agent State & Subtask Chain Management
+SyncPlan Agent — Per-Agent State & Subtask Chain Management
 
 Each agent maintains its own:
     - subtask_chain: ordered list of high-level sub-goals
@@ -15,12 +15,12 @@ from typing import List, Dict, Any, Optional
 logger = logging.getLogger(__name__)
 
 
-class IPCAgent:
+class SyncPlanAgent:
     """
-    Represents a single agent within the IPC Director framework.
+    Represents a single agent within the SyncPlan Director framework.
 
     Each agent owns its subtask chain and execution history independently.
-    The Director coordinates multiple IPCAgent instances.
+    The Director coordinates multiple SyncPlanAgent instances.
 
     Attributes:
         agent_idx: 0-based agent index.
@@ -381,4 +381,4 @@ class IPCAgent:
 
     def __repr__(self):
         chain_str = f"chain={self.chain_id}[{self.remaining_subtasks}]" if self.has_chain else "no-chain"
-        return f"IPCAgent({self.name}, {chain_str}, task='{self.current_task}')"
+        return f"SyncPlanAgent({self.name}, {chain_str}, task='{self.current_task}')"

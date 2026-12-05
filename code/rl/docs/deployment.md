@@ -68,7 +68,7 @@ python3 /path/to/workspace/deploy_planner.py
 - 克隆/更新 4 个 Git 仓库到 `/path/to/workspace/`：
   - `llm_planner`（sean 分支）
   - `llm_chain_rl`（master 分支）
-  - `IPC`（master 分支）
+  - `SyncPlan`（master 分支）
   - `Full_rule_generate`（master 分支）— RuleGeneratePlanner 所需的规则生成模块
 - 解压 AI Manager 和 Simulator
 - 编译 protobuf
@@ -112,7 +112,7 @@ pip install torch==2.4.0 --index-url https://download.pytorch.org/whl/cu121 --fo
 > - `requirements.txt` 已钉死关键依赖版本
 > - transformers 必须为 4.45.2（高版本与 vllm 0.6.3 不兼容） #pip install transformers==4.45.2, vllm==0.6.3
 > - flash-attn 为 Qwen2.5 模型必需依赖
-> - `fuzzywuzzy` + `python-Levenshtein`：`config_ipc.py` 加载时需要，缺失会导致回退到原版 Planner（日志提示 `No module named 'fuzzywuzzy', using original Planner`）
+> - `fuzzywuzzy` + `python-Levenshtein`：配置加载时需要，缺失会导致回退到原版 Planner（日志提示 `No module named 'fuzzywuzzy', using original Planner`）
 
 ## 4. Worker Agent 启动（每台节点）
 

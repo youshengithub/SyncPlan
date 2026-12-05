@@ -10,8 +10,8 @@ Adaptive-ToM Director (chain-based, distillation-aligned)
       validate_chain / A* —— 不重复实现
 
 对外接口：
-    AdaptiveToMDirector — 替代旧 IPCDirector
-    IPCDirectorWrapper  — 与旧版完全兼容（main.py 无需修改使用方式）
+    AdaptiveToMDirector — 替代旧 SyncPlanDirector
+    SyncPlanDirectorWrapper  — 与旧版完全兼容（main.py 无需修改使用方式）
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 
 from openai import OpenAI
 
-from core.agent import IPCAgent
+from core.agent import SyncPlanAgent
 from core.chain_executor import (
     DIRECTION_VECTORS,
     INTERACT_ACTION,
@@ -40,8 +40,8 @@ from core.deadlock_detector import (
     WaitDeadlockDetector,
 )
 from core.input_builder import build_input
-from core.metrics import IPCMetrics
-from core.parser import IPCResponseParser
+from core.metrics import SyncPlanMetrics
+from core.parser import SyncPlanResponseParser
 from core.wait_parser import (
     WaitAgents,
     WaitCompound,
@@ -133,9 +133,9 @@ class AdaptiveToMDirector:
         self.system_prompt = self._load_system_prompt()
 
         # Agents（使用 chain_executor 期望的简单构造：name = player1/player2）
-        self.agents: List[IPCAgent] = [
-            IPCAgent(agent_idx=0, name="player1"),
-            IPCAgent(agent_idx=1, name="player2"),
+        self.agents: List[SyncPlanAgent] = [
+            SyncPlanAgent(agent_idx=0, name="player1"),
+            SyncPlanAgent(agent_idx=1, name="player2"),
         ]
 
         # 让 main.py 可视化访问 adapter._render_prev_entities/_curr_entities 不报错
@@ -145,7 +145,7 @@ class AdaptiveToMDirector:
             self.adapter._render_curr_entities = {}
 
         # Metrics
-        self.metrics_calc = IPCMetrics(num_agents=self.num_agents)
+        self.metrics_calc = SyncPlanMetrics(num_agents=self.num_agents)
 
         # Episode state（reset 中初始化）
         self.env = None
@@ -414,7 +414,7 @@ class AdaptiveToMDirector:
                 flags.append(f"[DONE] {rt.agent.name}: '{instr}'")
 
     @staticmethod
-    def _sync_agent_pop(agent: IPCAgent):
+    def _sync_agent_pop(agent: SyncPlanAgent):
         """让 agent.subtask_chain 与 PlayerRuntime.cursor 同步：弹出已完成那条。"""
         if agent.subtask_chain:
             agent.subtask_chain.pop(0)
@@ -632,7 +632,7 @@ class AdaptiveToMDirector:
             c2: List[str] = []
             if err is None:
                 try:
-                    c1, c2 = IPCResponseParser.parse_dual_chain(response_text)
+                    c1, c2 = SyncPlanResponseParser.parse_dual_chain(response_text)
                 except (ValueError, KeyError) as e:
                     err = f"parse_error: {e}"
 
@@ -867,8 +867,8 @@ class AdaptiveToMDirector:
             return
         os.makedirs(self.save_path, exist_ok=True)
         self._llm_log_file = os.path.join(self.save_path, "llm_call_log.yaml")
-        self._step_log_file = os.path.join(self.save_path, "ipc_step_history.yaml")
-        self._step_log_file_jsonl = os.path.join(self.save_path, "ipc_step_history.jsonl")
+        self._step_log_file = os.path.join(self.save_path, "syncplan_step_history.yaml")
+        self._step_log_file_jsonl = os.path.join(self.save_path, "syncplan_step_history.jsonl")
         self._chain_log_file_jsonl = os.path.join(self.save_path, "chain_log.jsonl")
         self._metrics_log_file = os.path.join(self.save_path, "metrics_per_step.jsonl")
         for f in (
@@ -1079,7 +1079,7 @@ class AdaptiveToMDirector:
             with open(summary_path, "w", encoding="utf-8") as f:
                 json.dump(agent.get_summary(), f, indent=2, ensure_ascii=False)
 
-    # eia_collector 占位（旧 main.py 写过 ipc_director.eia_collector，新方案不再支持 EIA）
+    # eia_collector 占位（旧 main.py 写过 syncplan_director.eia_collector，新方案不再支持 EIA）
     @property
     def eia_collector(self):
         return None
@@ -1090,13 +1090,13 @@ class AdaptiveToMDirector:
 
     def _load_system_prompt(self) -> str:
         env_name = self.config.get("env_name", "overcooked")
-        ipc_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        syncplan_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
         
         # 优先使用配置中指定的env_fragments路径
         env_fragments_path = self.config.get("env_fragments_path")
         if not env_fragments_path:
             # 如果没有指定，使用默认路径
-            env_fragments_path = os.path.join(ipc_root, "prompts", env_name, "env_fragments.yaml")
+            env_fragments_path = os.path.join(syncplan_root, "prompts", env_name, "env_fragments.yaml")
         
         if os.path.exists(env_fragments_path):
             try:
@@ -1144,7 +1144,7 @@ class AdaptiveToMDirector:
 # ================================================================
 
 
-class IPCDirectorWrapper:
+class SyncPlanDirectorWrapper:
     """与旧 wrapper 接口完全兼容。
 
     机制：
@@ -1169,23 +1169,23 @@ class IPCDirectorWrapper:
         self.save_path = save_path
         self.debug_mode = debug_mode
         if player_id == 0 and director is not None:
-            IPCDirectorWrapper._director = director
-            IPCDirectorWrapper._cached_actions = {}
-            IPCDirectorWrapper._cached_step = -1
+            SyncPlanDirectorWrapper._director = director
+            SyncPlanDirectorWrapper._cached_actions = {}
+            SyncPlanDirectorWrapper._cached_step = -1
 
     def act(self, step: int, state: Any, av_action: list, env_string: str) -> str:
-        if step != IPCDirectorWrapper._cached_step:
-            assert IPCDirectorWrapper._director is not None, "Director not initialized"
-            _, info = IPCDirectorWrapper._director.act(
+        if step != SyncPlanDirectorWrapper._cached_step:
+            assert SyncPlanDirectorWrapper._director is not None, "Director not initialized"
+            _, info = SyncPlanDirectorWrapper._director.act(
                 step=step,
                 state=state,
                 available_actions=av_action,
                 env_string=env_string,
             )
             env_strs = info.get("actions_env_str") or ["stay", "stay"]
-            IPCDirectorWrapper._cached_actions = {i: a for i, a in enumerate(env_strs)}
-            IPCDirectorWrapper._cached_step = step
-        return IPCDirectorWrapper._cached_actions.get(self.player_id, "stay")
+            SyncPlanDirectorWrapper._cached_actions = {i: a for i, a in enumerate(env_strs)}
+            SyncPlanDirectorWrapper._cached_step = step
+        return SyncPlanDirectorWrapper._cached_actions.get(self.player_id, "stay")
 
     def update_memory(self, ego_info, partner_info):
         pass
@@ -1198,7 +1198,7 @@ class IPCDirectorWrapper:
         if save_in_shared_file:
             file_path = os.path.join(self.save_path, "public_log.txt")
         else:
-            file_path = os.path.join(self.save_path, "ipc_director_log.txt")
+            file_path = os.path.join(self.save_path, "syncplan_director_log.txt")
         with open(file_path, "a") as f:
             if step:
                 f.write(f"==== time {step} ====\n")
@@ -1209,12 +1209,12 @@ class IPCDirectorWrapper:
             f.write("\n")
 
     def get_episode_metrics(self, **kwargs):
-        if self.player_id == 0 and IPCDirectorWrapper._director:
-            return IPCDirectorWrapper._director.get_episode_metrics(**kwargs)
+        if self.player_id == 0 and SyncPlanDirectorWrapper._director:
+            return SyncPlanDirectorWrapper._director.get_episode_metrics(**kwargs)
         return {}
 
     def reset(self):
-        if self.player_id == 0 and IPCDirectorWrapper._director:
-            IPCDirectorWrapper._director.reset()
-            IPCDirectorWrapper._cached_actions = {}
-            IPCDirectorWrapper._cached_step = -1
+        if self.player_id == 0 and SyncPlanDirectorWrapper._director:
+            SyncPlanDirectorWrapper._director.reset()
+            SyncPlanDirectorWrapper._cached_actions = {}
+            SyncPlanDirectorWrapper._cached_step = -1

@@ -1,4 +1,4 @@
-# IPC Director Configuration for Overcooked Environment
+# SyncPlan Director Configuration for Overcooked Environment
 # =====================================================
 
 env_name: overcooked
@@ -17,7 +17,7 @@ api_base_url: "http://localhost:8000/v1"
 # api_base_url: "http://localhost:8000/v1"
 
 # model_name: "qwen3-32b"
-# IPC Intent Space
+# SyncPlan Intent Space
 intent_types:
   - fetch     # Pick up ingredient from dispenser
   - cook      # Place ingredient into pot
@@ -58,7 +58,7 @@ env_params:
   use_counter: true
   horizon: 80
 
-# Ablation Flags (all false = full IPC)
+# Ablation Flags (all false = full SyncPlan)
 ablation:
   skip_module1: false       # Remove Intent Inference
   independent_fv: false     # Remove Constraint-Aware (independent FV)

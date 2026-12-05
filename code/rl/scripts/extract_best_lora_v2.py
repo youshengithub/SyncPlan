@@ -63,7 +63,7 @@ DEFAULT_RL_RUNS_DIR = "/path/to/workspace/rl_runs"
 DEFAULT_OUTPUT_DIR  = "/path/to/workspace/models"
 WORKDIR_OVERCOOKED  = "/path/to/workspace/Adaptive-ToM/overcooked"
 MAIN_PY             = os.path.join(WORKDIR_OVERCOOKED, "main.py")
-ENV_FRAGMENTS       = "/path/to/workspace/IPC/prompts/overcooked/env_fragments_state_only.yaml"
+ENV_FRAGMENTS       = "/path/to/workspace/SyncPlan/prompts/overcooked/env_fragments_state_only.yaml"
 
 # 中间结果输出目录
 WORK_OUT_DIR = "/path/to/workspace/llm_chain_rl/scripts/lora_eval_outputs"
@@ -412,7 +412,7 @@ def get_run_dir(model_key: str, cand_iter: str, layout: str,
     # main.py 的 save_path = results/<exp>/<p1>_vs_<p2>_<model_name>/<pid>/
     return os.path.join(
         WORKDIR_OVERCOOKED, "results", exp,
-        f"ipc_director_vs_ipc_director_eval_{model_key}",
+        f"syncplan_director_vs_syncplan_director_eval_{model_key}",
         str(run_id),
     )
 
@@ -427,17 +427,17 @@ def build_main_cmd(model_key: str, cand_iter: str, port: int,
     exp = f"loraeval_{model_key}_{cand_iter}_{layout}_{intensity_name}"
     cmd = [
         sys.executable, MAIN_PY,
-        "--player1_type",     "ipc_director",
-        "--player2_type",     "ipc_director",
+        "--player1_type",     "syncplan_director",
+        "--player2_type",     "syncplan_director",
         "--layout_name",      layout,
         "--model_name",       f"eval_{model_key}",
         "--exp_name",          exp,
         "--pid",              str(run_id),
         "--seed",             str(run_id),
         "--horizon",          str(HORIZON),
-        "--ipc_model_name",   "rl_adapter",
-        "--ipc_api_key",      "EMPTY",
-        "--ipc_api_base_url", f"http://localhost:{port}/v1",
+        "--syncplan_model_name",   "rl_adapter",
+        "--syncplan_api_key",      "EMPTY",
+        "--syncplan_api_base_url", f"http://localhost:{port}/v1",
         "--env_fragments",    ENV_FRAGMENTS,
     ]
     if dynamic:
@@ -567,7 +567,7 @@ def evaluate_one_lora(model: dict, cand: dict) -> dict:
         }
 
     # vLLM 默认会以 lora_name 作为模型名提供服务（served-model-name 不再生效）
-    # 因此 main.py 应当把 ipc_model_name 设为 lora_name
+    # 因此 main.py 应当把 syncplan_model_name 设为 lora_name
     # —— 这里通过命令构造时传入
     per_cfg: dict = {}
     completions: list[int] = []
@@ -586,9 +586,9 @@ def evaluate_one_lora(model: dict, cand: dict) -> dict:
                     model["key"], cand["iter"], model["port"],
                     layout, inten_name, dyn, prob, rid,
                 )
-                # 关键：将 ipc_model_name 替换为本次 hotswap 的 lora_name
-                # （main.py 通过 --ipc_model_name 指定调用模型）
-                idx = cmd.index("--ipc_model_name")
+                # 关键：将 syncplan_model_name 替换为本次 hotswap 的 lora_name
+                # （main.py 通过 --syncplan_model_name 指定调用模型）
+                idx = cmd.index("--syncplan_model_name")
                 cmd[idx + 1] = lora_name
                 tasks.append((layout, inten_name, rid, run_dir, cmd))
                 n_total += 1

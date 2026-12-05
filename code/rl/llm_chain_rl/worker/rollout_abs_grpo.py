@@ -140,8 +140,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     env.setdefault("RULE_GEN_LLM_MODEL", model)
     env.setdefault("RULE_GEN_MODE", "llm")
     # 透传剧本模式开关（由上层 loop 通过环境变量设置）
-    if "IPC_ENABLE_SCRIPT_TARGET" in os.environ:
-        env["IPC_ENABLE_SCRIPT_TARGET"] = os.environ["IPC_ENABLE_SCRIPT_TARGET"]
+    if "SYNCPLAN_ENABLE_SCRIPT_TARGET" in os.environ:
+        env["SYNCPLAN_ENABLE_SCRIPT_TARGET"] = os.environ["SYNCPLAN_ENABLE_SCRIPT_TARGET"]
 
     try:
         proc = subprocess.run(cmd, env=env, timeout=timeout)

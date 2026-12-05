@@ -6,7 +6,7 @@ EIA 附近实体计算工具（共享模块）
 此模块是 **共享模块**，被以下三处共同使用：
   - eia/games/hok/collect_hok_eia.py     (数据采集端)
   - eia/eia_manager.py                   (推理端，未来接入)
-  - llm_planner/ipc_pipeline/...         (IPC 离线数据构造 Pipeline)
+  - llm_planner/syncplan_pipeline/...         (SyncPlan 离线数据构造 Pipeline)
 
 设计原则：
   - 不考虑战争迷雾，默认所有实体均可见
@@ -15,7 +15,7 @@ EIA 附近实体计算工具（共享模块）
   - Agent 自身在 agent_nearby 中被排除
 
 变更记录：
-  - v1 (IPC Pipeline)：``_scan_nearby`` 距离度量从曼哈顿改为欧氏，默认阈值 3 → 5。
+  - v1 (SyncPlan Pipeline)：``_scan_nearby`` 距离度量从曼哈顿改为欧氏，默认阈值 3 → 5。
     ``_manhattan_distance`` 函数保留以兼容潜在外部调用，但本模块内的扫描函数不再使用。
 """
 
@@ -58,7 +58,7 @@ def _manhattan_distance(pos1: Tuple[int, int], pos2: Tuple[int, int]) -> int:
 def _euclidean_distance(pos1: Tuple[int, int], pos2: Tuple[int, int]) -> float:
     """计算两个网格坐标之间的欧氏距离 ``sqrt(dx^2 + dy^2)``。
 
-    自 IPC Pipeline v1 起，附近实体扫描统一使用欧氏距离 + 默认阈值 5（含边界）。
+    自 SyncPlan Pipeline v1 起，附近实体扫描统一使用欧氏距离 + 默认阈值 5（含边界）。
     """
     dx = pos1[0] - pos2[0]
     dy = pos1[1] - pos2[1]
@@ -367,7 +367,7 @@ def _scan_nearby(
 ) -> List[Dict]:
     """扫描指定位置附近的所有实体（欧氏距离）。
 
-    自 IPC Pipeline v1 起：
+    自 SyncPlan Pipeline v1 起：
       - 距离度量改为 **欧氏距离** ``sqrt(dx^2 + dy^2)``；
       - 默认阈值 ``distance_threshold`` 改为 ``5.0``（含边界，``<=``）。
 
@@ -433,7 +433,7 @@ def compute_nearby_entities(
         agent_name: Agent 名称
         frame_entities: 帧实体列表
         agent_pos: Agent 网格坐标 (x, z)，可能为 None
-        distance_threshold: 欧氏距离阈值（默认 5.0 格，由 IPC Pipeline 统一）
+        distance_threshold: 欧氏距离阈值（默认 5.0 格，由 SyncPlan Pipeline 统一）
 
     Returns:
         {

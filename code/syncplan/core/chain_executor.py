@@ -1,5 +1,5 @@
 """
-IPC Chain Executor — Overcooked 执行引擎（core 内部唯一真理源）
+SyncPlan Chain Executor — Overcooked 执行引擎（core 内部唯一真理源）
 
 包含：
   - 指令格式校验（validate_chain）
@@ -22,12 +22,12 @@ import re
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-from core.agent import IPCAgent
+from core.agent import SyncPlanAgent
 from core.deadlock_detector import (
     StructuredWaitDeadlockDetector,
     WaitDeadlockDetector,
 )
-from core.parser import IPCResponseParser
+from core.parser import SyncPlanResponseParser
 from core.wait_evaluator import evaluate_wait
 from core.wait_parser import (
     WaitAgents,
@@ -121,7 +121,7 @@ class EpisodeResult:
 
 @dataclass
 class PlayerRuntime:
-    agent: IPCAgent
+    agent: SyncPlanAgent
     chain: List[str]
     cursor: int = 0  # 0-based 当前指令索引
     started_indices: Set[int] = field(default_factory=set)
@@ -437,7 +437,7 @@ def _decide_step_for_player(
     state: Dict[str, Any],
     adapter: OvercookedAdapter,
     walkable: Set[Tuple[int, int]],
-    all_agents: List[IPCAgent],
+    all_agents: List[SyncPlanAgent],
     step: int,
     sync_ablation: Optional[str] = None,
 ) -> StepDecision:
@@ -658,7 +658,7 @@ class EpisodeRunner:
         """
         # 1) 解析 JSON 对象
         try:
-            c1, c2 = IPCResponseParser.parse_dual_chain(raw_response)
+            c1, c2 = SyncPlanResponseParser.parse_dual_chain(raw_response)
         except (ValueError, KeyError) as e:
             return EpisodeResult(
                 success=False, fail_stage=FailStage.PARSE,
@@ -685,8 +685,8 @@ class EpisodeRunner:
                 )
 
         # 3) 同步执行
-        agent1 = IPCAgent(agent_idx=0, name="player1")
-        agent2 = IPCAgent(agent_idx=1, name="player2")
+        agent1 = SyncPlanAgent(agent_idx=0, name="player1")
+        agent2 = SyncPlanAgent(agent_idx=1, name="player2")
         all_agents = [agent1, agent2]
 
         rt1 = PlayerRuntime(agent=agent1, chain=c1)

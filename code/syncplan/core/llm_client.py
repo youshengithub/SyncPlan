@@ -1,7 +1,7 @@
 """
 LLM 客户端：调用 Gemini 官方 OpenAI 兼容 endpoint（D36 / D39 / D40）。
 
-- 仅读取 IPC/configs/overcooked.yaml 的 3 个字段：model_name / api_key / api_base_url
+- 仅读取 SyncPlan/configs/overcooked.yaml 的 3 个字段：model_name / api_key / api_base_url
 - 与 core/director.py::_create_client 构造方式一致：
     OpenAI(api_key=cfg["api_key"], base_url=cfg["api_base_url"])
 - 不引用 llm_planner 任何代码
@@ -49,12 +49,12 @@ class LLMConfig:
 
 
 def default_config_path() -> str:
-    """IPC/configs/overcooked.yaml 的默认绝对路径（相对本文件 core/ 向上 1 级）。"""
+    """SyncPlan/configs/overcooked.yaml 的默认绝对路径（相对本文件 core/ 向上 1 级）。"""
     here = os.path.dirname(os.path.abspath(__file__))
-    # this file is at IPC/core/llm_client.py
-    # IPC root = ../  -> configs/overcooked.yaml
-    ipc_root = os.path.abspath(os.path.join(here, ".."))
-    return os.path.join(ipc_root, "configs", "overcooked.yaml")
+    # this file is at SyncPlan/core/llm_client.py
+    # SyncPlan root = ../  -> configs/overcooked.yaml
+    syncplan_root = os.path.abspath(os.path.join(here, ".."))
+    return os.path.join(syncplan_root, "configs", "overcooked.yaml")
 
 
 # ================================================================
