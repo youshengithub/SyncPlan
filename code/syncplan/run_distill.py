@@ -47,32 +47,15 @@ _SYNCPLAN_ROOT = _HERE
 if _SYNCPLAN_ROOT not in sys.path:
     sys.path.insert(0, _SYNCPLAN_ROOT)
 
-# Overcooked 环境（提供 overcooked_env 与 overcooked_ai_py）
-# 解析顺序：OVERCOOKED_ROOT（直接指向 Adaptive-ToM 根）> WORKSPACE_ROOT 下的
-# Adaptive-ToM / adaptive-tom > 本文件上一级目录下的同名目录。
-_WORKSPACE_ROOT = os.environ.get("WORKSPACE_ROOT", "/path/to/workspace")
-_overcooked_candidates = [
-    os.environ.get("OVERCOOKED_ROOT", ""),
-    os.path.join(_WORKSPACE_ROOT, "Adaptive-ToM"),
-    os.path.join(_WORKSPACE_ROOT, "adaptive-tom"),
-    os.path.abspath(os.path.join(_SYNCPLAN_ROOT, "..", "Adaptive-ToM")),
-    os.path.abspath(os.path.join(_SYNCPLAN_ROOT, "..", "adaptive-tom")),
-]
-_ADAPTIVE_TOM_ROOT = next(
-    (c for c in _overcooked_candidates if c and os.path.isdir(c)),
-    _overcooked_candidates[1],
-)
-if not os.path.isdir(_ADAPTIVE_TOM_ROOT):
+# Overcooked 环境（overcooked_env / overcooked_ai_py）由 core.env_paths 统一定位，
+# 顺序：OVERCOOKED_ROOT > WORKSPACE_ROOT/{Adaptive-ToM,adaptive-tom} > ../同名目录。
+from core.env_paths import ensure_overcooked_on_path  # noqa: E402
+
+if ensure_overcooked_on_path() is None:
     raise ImportError(
         "找不到 Overcooked 环境目录。请设置 OVERCOOKED_ROOT 指向包含 "
         "overcooked_env/ 与 overcooked_ai_py/ 的目录（见 README 第 1 步）。"
     )
-if _ADAPTIVE_TOM_ROOT not in sys.path:
-    sys.path.insert(0, _ADAPTIVE_TOM_ROOT)
-# overcooked_ai_py lives at Adaptive-ToM/overcooked/overcooked_ai_py
-_ADAPTIVE_TOM_OVERCOOKED = os.path.join(_ADAPTIVE_TOM_ROOT, "overcooked")
-if _ADAPTIVE_TOM_OVERCOOKED not in sys.path:
-    sys.path.insert(0, _ADAPTIVE_TOM_OVERCOOKED)
 
 from overcooked_env.overcooked_grid import (  # noqa: E402
     OvercookedCoordinationEnv,

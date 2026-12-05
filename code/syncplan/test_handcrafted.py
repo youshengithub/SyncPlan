@@ -27,12 +27,9 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 _SYNCPLAN_ROOT = _HERE
 if _SYNCPLAN_ROOT not in sys.path:
     sys.path.insert(0, _SYNCPLAN_ROOT)
-_ADAPTIVE_TOM_ROOT = os.path.abspath(os.path.join(_SYNCPLAN_ROOT, "..", "Adaptive-ToM"))
-if _ADAPTIVE_TOM_ROOT not in sys.path:
-    sys.path.insert(0, _ADAPTIVE_TOM_ROOT)
-_ADAPTIVE_TOM_OVERCOOKED = os.path.join(_ADAPTIVE_TOM_ROOT, "overcooked")
-if _ADAPTIVE_TOM_OVERCOOKED not in sys.path:
-    sys.path.insert(0, _ADAPTIVE_TOM_OVERCOOKED)
+from core.env_paths import ensure_overcooked_on_path  # noqa: E402
+
+ensure_overcooked_on_path()
 
 from adapters.overcooked_adapter import OvercookedAdapter  # noqa: E402
 from core.chain_executor import EpisodeRunner  # noqa: E402

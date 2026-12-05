@@ -66,6 +66,15 @@ DIRECTION_VECTORS = {
 }
 
 # Overcooked-AI 的 Action / Direction
+# 本模块可能在任何 sys.path 配置之前被导入（例如 test_handcrafted），
+# 所以先确保模拟器路径就位，再解析方向映射；否则映射为空会静默退化成字符串。
+try:
+    from .env_paths import ensure_overcooked_on_path
+except ImportError:  # 直接以脚本方式运行本文件时
+    from env_paths import ensure_overcooked_on_path
+
+ensure_overcooked_on_path()
+
 try:
     from overcooked_ai_py.mdp.actions import Action, Direction  # type: ignore
     DIR_NAME_TO_ACTION = {
