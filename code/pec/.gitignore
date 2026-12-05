@@ -30,19 +30,18 @@ Thumbs.db
 *.log
 
 # Environment variables / secrets
+# configs/overcooked.yaml ships with api_key left empty.
+# Never commit a real key: keep api_key empty here and pass it at runtime.
 .env
 .env.*
-configs/overcooked.yaml
 
 # Training / distillation run outputs (large)
 runs/
 
 # Model artifacts (ONNX / checkpoints)
-*.onnx
 *.ckpt
 *.pt
 *.pth
-eia/onnx_model/
 
 # Misc
 *.bak

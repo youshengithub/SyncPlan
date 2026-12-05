@@ -1,0 +1,65 @@
+# IPC Director Configuration for Overcooked Environment
+# =====================================================
+
+env_name: overcooked
+num_agents: 2
+agent_names: ["Player 1", "Player 2"]
+observability: full
+action_type: natural_language
+
+# LLM Configuration
+model_name: "gemini/gemini-3.5-flash"
+api_key: ""
+api_base_url: "http://localhost:8000/v1"
+
+# model_name: "rl_adapter"
+# api_key: "EMPTY"
+# api_base_url: "http://localhost:8000/v1"
+
+# model_name: "qwen3-32b"
+# IPC Intent Space
+intent_types:
+  - fetch     # Pick up ingredient from dispenser
+  - cook      # Place ingredient into pot
+  - plate     # Pick up plate from dispenser
+  - serve     # Deliver soup to serving area
+  - wait      # Wait for cooking / partner
+  - clear     # Place/retrieve items from counter
+
+# Constraint Types for Constraint-Aware Generation
+constraint_types:
+  - spatial    # Two agents cannot occupy the same cell
+  - causal     # Agent B cannot plate soup until Agent A finishes adding onions
+  - temporal   # Wait for cook_time steps before plating
+
+# FCR Calculation
+fcr_delta: 3
+
+# Prompt Templates
+# Use "auto" for two-layer composition (common base + env fragments from prompts/overcooked/env_fragments.yaml)
+prompts:
+  system: "auto"
+  infer: "auto"
+
+# Output Format
+output_format:
+  action_tag: "<action>"
+  multi_agent: true
+  fields:
+    - player1_task
+    - player2_task
+    - player1_chain
+    - player2_chain
+
+# Environment-Specific Parameters
+env_params:
+  cook_time: 20
+  layout_name: symmetric_room
+  use_counter: true
+  horizon: 80
+
+# Ablation Flags (all false = full IPC)
+ablation:
+  skip_module1: false       # Remove Intent Inference
+  independent_fv: false     # Remove Constraint-Aware (independent FV)
+  open_loop: false          # Only plan once at step 1
