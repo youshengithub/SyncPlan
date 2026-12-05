@@ -1,0 +1,43 @@
+# =====================================================================
+# llm_chain_rl runtime dependencies (pinned).
+#
+# 注意：以下版本号为本期实施阶段确认的"目标版本"，部署前请由运维方
+# 在 GPU 集群侧（Python 3.10+，CUDA 12.x）实际安装一次进行兼容性验证。
+# 凡未被此文件钉住的二级依赖，由各包自身的 install_requires 解析。
+# =====================================================================
+
+# --- Core training stack ---
+torch==2.4.0
+transformers>=4.56.2
+accelerate>=1.4.0
+deepspeed==0.15.4
+peft==0.13.2
+datasets>=4.7.0
+trl==1.5.1           # GRPO 训练库
+
+# --- Inference Server (vLLM) ---
+vllm==0.6.3
+
+# --- Worker Agent HTTP Server ---
+fastapi==0.115.0
+uvicorn==0.31.0
+httpx==0.27.2        # 异步 HTTP 客户端（备选）
+
+# --- Data & utilities ---
+pydantic==2.9.2
+numpy==1.26.4
+pyarrow==17.0.0      # parquet 输出依赖
+pyyaml==6.0.2
+filelock==3.16.1     # 共享盘原子写 / state.json 互斥
+requests==2.32.3     # endpoint 探活 & LoRA 热加载 HTTP 调用
+
+# --- GPU Acceleration ---
+# flash-attn: Qwen2.5 模型需要，需 CUDA 环境编译安装
+# 安装命令: pip install flash-attn --no-build-isolation
+flash-attn>=2.5.0
+
+# --- Observability ---
+tensorboard==2.18.0
+
+# --- Test ---
+pytest==8.3.3

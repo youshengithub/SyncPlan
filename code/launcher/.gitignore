@@ -1,0 +1,17 @@
+# 严禁提交：W&B API Key
+.wandb_key
+
+# 运行期产物：心跳/任务/日志/停止信号/归档
+status/
+logs/
+jobs/
+stop/
+archive/
+
+# 占卡总开关
+burn.disabled
+
+# 临时文件
+*.tmp
+*.tmp.*
+wandb/

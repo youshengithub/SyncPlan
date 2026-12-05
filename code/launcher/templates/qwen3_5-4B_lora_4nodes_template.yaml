@@ -1,0 +1,56 @@
+# ===========================================================================
+# qwen3_5-4B_lora_4nodes_template.yaml
+#   LLaMA-Factory 训练样板：Qwen3.5-4B + LoRA + 4 节点分布式
+#   使用方式：
+#     1) 复制为 jobs_yaml/your_run.yaml
+#     2) 改 output_dir、dataset、model_name_or_path 等业务字段
+#     3) 在工作机投递：
+#        bash scripts/submit_job.sh path/to/your_run.yaml
+# ===========================================================================
+
+### model & method ----------------------------------------------------------
+model_name_or_path: /path/to/workspace/_models/Qwen3.5-4B-Instruct   # ⚠️ 改成你的模型路径
+trust_remote_code: true
+
+stage: sft
+do_train: true
+finetuning_type: lora                    # 可选：full / lora / freeze
+lora_target: all                         # all / "q_proj,k_proj,v_proj,o_proj"
+lora_rank: 32
+lora_alpha: 64
+lora_dropout: 0.0
+deepspeed: examples/deepspeed/ds_z2_config.json   # ⚠️ 视 LLaMA-Factory 安装路径调整或留空
+
+### dataset ------------------------------------------------------------------
+dataset: my_sft_dataset                  # ⚠️ 在 data/dataset_info.json 中已注册的 key
+template: qwen
+cutoff_len: 4096
+preprocessing_num_workers: 16
+overwrite_cache: false
+
+### output -------------------------------------------------------------------
+output_dir: /path/to/workspace/runs/qwen35_4b_lora_v1   # ⚠️ 每次必改，否则覆盖
+overwrite_output_dir: true
+logging_steps: 5
+save_steps: 200
+save_total_limit: 5
+plot_loss: true
+report_to: wandb                         # 启动器会自动注入 WANDB_PROJECT/NAME/MODE
+
+### train --------------------------------------------------------------------
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 8           # ⚠️ 节点数变化时记得重新评估有效 batch size
+learning_rate: 1.0e-4
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.03
+bf16: true
+flash_attn: auto
+gradient_checkpointing: true
+
+### eval ---------------------------------------------------------------------
+do_eval: false
+eval_dataset: ~
+val_size: 0.0
+per_device_eval_batch_size: 4
+evaluation_strategy: "no"

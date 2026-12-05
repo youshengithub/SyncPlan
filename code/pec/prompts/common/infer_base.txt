@@ -1,0 +1,36 @@
+## Step {step}: Intent Inference & Action Chain Planning
+
+You are the Director. Analyze the current state and decompose the overall goal into an **action chain** for each agent using the 5-instruction set defined in the system prompt.
+
+### Current State
+{state}
+
+### Existing Action Chains
+{subtask_chain_status}
+Note: Some agents may still have active chains. You MUST consider their ongoing plans when assigning new tasks to avoid conflicts and duplication.
+
+### Chain Planning Rules
+1. **Use ONLY the 5 atomic instructions** defined in the system prompt: `move_to`, `face`, `interact`, `wait_entity`, `wait_agents`.
+2. **Every `interact` must be preceded by `move_to` (to the adjacent cell) and `face` (toward the facility)** — in that exact order.
+3. **Use `wait_entity` for state-based waits** (e.g., pot cooked, counter has item).
+4. **Use `wait_agents` for cross-agent synchronisation** — the `<instruction_text>@<index>` must exactly match the other agent's chain entry at that 1-based index.
+5. **No spaces inside parameters**, all lowercase, all facilities carry explicit coordinates.
+6. **Plan only for the CURRENT soup cycle.** After delivery a new plan will be created automatically.
+7. Each agent's chain should cover a complete, non-overlapping portion of the pipeline.
+
+### Instructions
+1. Assess the current progress stage of the overall objective (check held items, pot state, counters).
+2. **Review existing chains**: Check which agents still have active chains and what they are working on.
+3. Identify the most urgent bottleneck.
+4. Assign complementary tasks to each agent to maximize parallel throughput.
+5. **Do NOT assign the same facility to multiple agents simultaneously.**
+6. Consider spatial constraints — avoid assigning subtasks that require both agents at the same cell simultaneously.
+7. **Decompose each agent's assignment into an ordered action chain**: a JSON array of atomic instructions.
+8. **Coordinate chains**: Ensure the two agents' chains are complementary and use `wait_agents` / `wait_entity` for synchronisation where needed.
+
+### Output Format
+Output a single JSON object with exactly these two keys. No markdown, no extra text.
+
+```json
+{"player1_chain": ["instr1", "instr2", ...], "player2_chain": ["instr1", "instr2", ...]}
+```

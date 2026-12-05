@@ -1,0 +1,61 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment variables
+.env
+.env.*
+
+# Test / E2E run artifacts
+e2e_test_*/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Training run outputs
+outputs/
+runs/
+grpo_run_*/
+wandb/
+
+# Model checkpoints & weights
+*.ckpt
+*.pt
+*.pth
+checkpoints/
+
+# Data artifacts
+*.parquet
+*.arrow
+
+# Misc
+*.bak
+results
+&.json

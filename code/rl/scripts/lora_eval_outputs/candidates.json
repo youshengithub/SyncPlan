@@ -1,0 +1,1420 @@
+{
+  "qwen25_0.5b": [
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_0.5b",
+      "iter": "iter_0190",
+      "train_tar": 91.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_0.5b/iter_0190/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_0.5b",
+      "iter": "iter_0066",
+      "train_tar": 84.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_0.5b/iter_0066/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_0.5b",
+      "iter": "iter_0077",
+      "train_tar": 82.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_0.5b/iter_0077/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_0.5b",
+      "iter": "iter_0130",
+      "train_tar": 80.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_0.5b/iter_0130/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_0.5b",
+      "iter": "iter_0128",
+      "train_tar": 80.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_0.5b/iter_0128/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_0.5b",
+      "iter": "iter_0059",
+      "train_tar": 80.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_0.5b/iter_0059/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b",
+      "iter": "iter_0181",
+      "train_tar": 98.1,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b/iter_0181/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b",
+      "iter": "iter_0150",
+      "train_tar": 95.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b/iter_0150/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b",
+      "iter": "iter_0083",
+      "train_tar": 94.4,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b/iter_0083/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b",
+      "iter": "iter_0117",
+      "train_tar": 93.1,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b/iter_0117/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b",
+      "iter": "iter_0102",
+      "train_tar": 89.4,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b/iter_0102/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b",
+      "iter": "iter_0183",
+      "train_tar": 88.8,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b/iter_0183/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b",
+      "iter": "iter_0153",
+      "train_tar": 88.8,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b/iter_0153/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b",
+      "iter": "iter_0187",
+      "train_tar": 88.1,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b/iter_0187/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b",
+      "iter": "iter_0154",
+      "train_tar": 88.1,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b/iter_0154/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b",
+      "iter": "iter_0100",
+      "train_tar": 87.5,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b/iter_0100/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b",
+      "iter": "iter_0145",
+      "train_tar": 86.2,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b/iter_0145/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b",
+      "iter": "iter_0186",
+      "train_tar": 85.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b/iter_0186/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b",
+      "iter": "iter_0185",
+      "train_tar": 85.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b/iter_0185/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b",
+      "iter": "iter_0168",
+      "train_tar": 85.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b/iter_0168/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b",
+      "iter": "iter_0111",
+      "train_tar": 85.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b/iter_0111/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b",
+      "iter": "iter_0149",
+      "train_tar": 84.4,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b/iter_0149/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b",
+      "iter": "iter_0093",
+      "train_tar": 84.4,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b/iter_0093/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b",
+      "iter": "iter_0198",
+      "train_tar": 83.8,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b/iter_0198/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b",
+      "iter": "iter_0137",
+      "train_tar": 83.8,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b/iter_0137/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b",
+      "iter": "iter_0106",
+      "train_tar": 83.8,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_0.5b/iter_0106/adapter"
+    }
+  ],
+  "qwen25_1.5b": [
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_104935_qwen25_1.5b",
+      "iter": "iter_0022",
+      "train_tar": 85.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_104935_qwen25_1.5b/iter_0022/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b",
+      "iter": "iter_0183",
+      "train_tar": 99.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b/iter_0183/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b",
+      "iter": "iter_0129",
+      "train_tar": 99.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b/iter_0129/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b",
+      "iter": "iter_0194",
+      "train_tar": 98.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b/iter_0194/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b",
+      "iter": "iter_0190",
+      "train_tar": 98.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b/iter_0190/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b",
+      "iter": "iter_0180",
+      "train_tar": 98.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b/iter_0180/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b",
+      "iter": "iter_0167",
+      "train_tar": 98.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b/iter_0167/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b",
+      "iter": "iter_0116",
+      "train_tar": 98.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b/iter_0116/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b",
+      "iter": "iter_0103",
+      "train_tar": 98.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b/iter_0103/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b",
+      "iter": "iter_0160",
+      "train_tar": 97.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b/iter_0160/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b",
+      "iter": "iter_0151",
+      "train_tar": 97.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b/iter_0151/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b",
+      "iter": "iter_0199",
+      "train_tar": 96.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b/iter_0199/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b",
+      "iter": "iter_0179",
+      "train_tar": 96.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b/iter_0179/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b",
+      "iter": "iter_0171",
+      "train_tar": 96.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b/iter_0171/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b",
+      "iter": "iter_0170",
+      "train_tar": 96.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b/iter_0170/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b",
+      "iter": "iter_0186",
+      "train_tar": 95.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b/iter_0186/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b",
+      "iter": "iter_0142",
+      "train_tar": 95.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b/iter_0142/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b",
+      "iter": "iter_0134",
+      "train_tar": 95.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b/iter_0134/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b",
+      "iter": "iter_0122",
+      "train_tar": 95.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b/iter_0122/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b",
+      "iter": "iter_0096",
+      "train_tar": 95.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b/iter_0096/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b",
+      "iter": "iter_0197",
+      "train_tar": 94.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_1.5b/iter_0197/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b",
+      "iter": "iter_0110",
+      "train_tar": 94.4,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b/iter_0110/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b",
+      "iter": "iter_0106",
+      "train_tar": 93.8,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b/iter_0106/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b",
+      "iter": "iter_0145",
+      "train_tar": 93.1,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b/iter_0145/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b",
+      "iter": "iter_0140",
+      "train_tar": 93.1,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b/iter_0140/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b",
+      "iter": "iter_0123",
+      "train_tar": 93.1,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b/iter_0123/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b",
+      "iter": "iter_0109",
+      "train_tar": 93.1,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b/iter_0109/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b",
+      "iter": "iter_0094",
+      "train_tar": 93.1,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b/iter_0094/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b",
+      "iter": "iter_0120",
+      "train_tar": 92.5,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b/iter_0120/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b",
+      "iter": "iter_0113",
+      "train_tar": 92.5,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b/iter_0113/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b",
+      "iter": "iter_0117",
+      "train_tar": 91.9,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b/iter_0117/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b",
+      "iter": "iter_0095",
+      "train_tar": 91.9,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b/iter_0095/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b",
+      "iter": "iter_0091",
+      "train_tar": 91.2,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b/iter_0091/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b",
+      "iter": "iter_0086",
+      "train_tar": 91.2,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b/iter_0086/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b",
+      "iter": "iter_0146",
+      "train_tar": 90.6,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b/iter_0146/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b",
+      "iter": "iter_0116",
+      "train_tar": 90.6,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b/iter_0116/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b",
+      "iter": "iter_0108",
+      "train_tar": 90.6,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b/iter_0108/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b",
+      "iter": "iter_0083",
+      "train_tar": 90.6,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b/iter_0083/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b",
+      "iter": "iter_0082",
+      "train_tar": 90.6,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b/iter_0082/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b",
+      "iter": "iter_0137",
+      "train_tar": 90.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b/iter_0137/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b",
+      "iter": "iter_0143",
+      "train_tar": 89.4,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_1.5b/iter_0143/adapter"
+    }
+  ],
+  "qwen25_3b": [
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260622_112311_qwen25_3b",
+      "iter": "iter_0007",
+      "train_tar": 100.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260622_112311_qwen25_3b/iter_0007/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260622_112311_qwen25_3b",
+      "iter": "iter_0006",
+      "train_tar": 100.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260622_112311_qwen25_3b/iter_0006/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260622_112311_qwen25_3b",
+      "iter": "iter_0008",
+      "train_tar": 93.3,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260622_112311_qwen25_3b/iter_0008/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260622_112311_qwen25_3b",
+      "iter": "iter_0003",
+      "train_tar": 93.3,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260622_112311_qwen25_3b/iter_0003/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260622_112311_qwen25_3b",
+      "iter": "iter_0004",
+      "train_tar": 92.4,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260622_112311_qwen25_3b/iter_0004/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260622_112311_qwen25_3b",
+      "iter": "iter_0001",
+      "train_tar": 91.4,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260622_112311_qwen25_3b/iter_0001/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260622_112311_qwen25_3b",
+      "iter": "iter_0009",
+      "train_tar": 89.5,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260622_112311_qwen25_3b/iter_0009/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260622_112311_qwen25_3b",
+      "iter": "iter_0005",
+      "train_tar": 85.7,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260622_112311_qwen25_3b/iter_0005/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260622_112311_qwen25_3b",
+      "iter": "iter_0002",
+      "train_tar": 84.8,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260622_112311_qwen25_3b/iter_0002/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260622_112311_qwen25_3b",
+      "iter": "iter_0010",
+      "train_tar": 81.9,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260622_112311_qwen25_3b/iter_0010/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260622_112311_qwen25_3b",
+      "iter": "iter_0011",
+      "train_tar": 80.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260622_112311_qwen25_3b/iter_0011/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260622_112311_qwen25_3b",
+      "iter": "iter_0000",
+      "train_tar": 80.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260622_112311_qwen25_3b/iter_0000/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_3b",
+      "iter": "iter_0143",
+      "train_tar": 87.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_3b/iter_0143/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_3b",
+      "iter": "iter_0132",
+      "train_tar": 87.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_3b/iter_0132/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_3b",
+      "iter": "iter_0163",
+      "train_tar": 86.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_3b/iter_0163/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_3b",
+      "iter": "iter_0136",
+      "train_tar": 86.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_3b/iter_0136/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_3b",
+      "iter": "iter_0078",
+      "train_tar": 83.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_3b/iter_0078/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_3b",
+      "iter": "iter_0150",
+      "train_tar": 80.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_3b/iter_0150/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_3b",
+      "iter": "iter_0086",
+      "train_tar": 80.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_3b/iter_0086/adapter"
+    }
+  ],
+  "qwen25_7b": [
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b",
+      "iter": "iter_0025",
+      "train_tar": 100.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b/iter_0025/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b",
+      "iter": "iter_0014",
+      "train_tar": 98.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b/iter_0014/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b",
+      "iter": "iter_0022",
+      "train_tar": 96.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b/iter_0022/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b",
+      "iter": "iter_0017",
+      "train_tar": 94.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b/iter_0017/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b",
+      "iter": "iter_0009",
+      "train_tar": 90.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b/iter_0009/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b",
+      "iter": "iter_0002",
+      "train_tar": 90.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b/iter_0002/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b",
+      "iter": "iter_0019",
+      "train_tar": 89.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b/iter_0019/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b",
+      "iter": "iter_0013",
+      "train_tar": 88.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b/iter_0013/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b",
+      "iter": "iter_0005",
+      "train_tar": 87.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b/iter_0005/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b",
+      "iter": "iter_0021",
+      "train_tar": 86.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b/iter_0021/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b",
+      "iter": "iter_0018",
+      "train_tar": 86.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b/iter_0018/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b",
+      "iter": "iter_0012",
+      "train_tar": 86.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b/iter_0012/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b",
+      "iter": "iter_0015",
+      "train_tar": 83.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b/iter_0015/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b",
+      "iter": "iter_0023",
+      "train_tar": 81.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b/iter_0023/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b",
+      "iter": "iter_0007",
+      "train_tar": 81.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b/iter_0007/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b",
+      "iter": "iter_0006",
+      "train_tar": 81.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_101245_qwen25_7b/iter_0006/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b",
+      "iter": "iter_0135",
+      "train_tar": 100.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b/iter_0135/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b",
+      "iter": "iter_0114",
+      "train_tar": 100.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b/iter_0114/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b",
+      "iter": "iter_0109",
+      "train_tar": 100.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b/iter_0109/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b",
+      "iter": "iter_0072",
+      "train_tar": 100.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b/iter_0072/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b",
+      "iter": "iter_0156",
+      "train_tar": 99.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b/iter_0156/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b",
+      "iter": "iter_0083",
+      "train_tar": 99.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b/iter_0083/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b",
+      "iter": "iter_0063",
+      "train_tar": 99.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b/iter_0063/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b",
+      "iter": "iter_0051",
+      "train_tar": 99.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b/iter_0051/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b",
+      "iter": "iter_0043",
+      "train_tar": 99.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b/iter_0043/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b",
+      "iter": "iter_0134",
+      "train_tar": 98.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b/iter_0134/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b",
+      "iter": "iter_0099",
+      "train_tar": 98.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b/iter_0099/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b",
+      "iter": "iter_0071",
+      "train_tar": 98.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b/iter_0071/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b",
+      "iter": "iter_0037",
+      "train_tar": 98.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b/iter_0037/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b",
+      "iter": "iter_0144",
+      "train_tar": 97.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b/iter_0144/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b",
+      "iter": "iter_0143",
+      "train_tar": 97.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b/iter_0143/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b",
+      "iter": "iter_0125",
+      "train_tar": 97.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b/iter_0125/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b",
+      "iter": "iter_0112",
+      "train_tar": 97.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b/iter_0112/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b",
+      "iter": "iter_0111",
+      "train_tar": 97.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b/iter_0111/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b",
+      "iter": "iter_0106",
+      "train_tar": 97.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b/iter_0106/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b",
+      "iter": "iter_0105",
+      "train_tar": 97.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_qwen25_7b/iter_0105/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b",
+      "iter": "iter_0108",
+      "train_tar": 98.8,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b/iter_0108/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b",
+      "iter": "iter_0051",
+      "train_tar": 98.8,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b/iter_0051/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b",
+      "iter": "iter_0192",
+      "train_tar": 97.5,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b/iter_0192/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b",
+      "iter": "iter_0104",
+      "train_tar": 96.9,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b/iter_0104/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b",
+      "iter": "iter_0182",
+      "train_tar": 96.2,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b/iter_0182/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b",
+      "iter": "iter_0169",
+      "train_tar": 96.2,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b/iter_0169/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b",
+      "iter": "iter_0084",
+      "train_tar": 96.2,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b/iter_0084/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b",
+      "iter": "iter_0048",
+      "train_tar": 96.2,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b/iter_0048/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b",
+      "iter": "iter_0158",
+      "train_tar": 95.6,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b/iter_0158/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b",
+      "iter": "iter_0139",
+      "train_tar": 95.6,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b/iter_0139/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b",
+      "iter": "iter_0103",
+      "train_tar": 95.6,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b/iter_0103/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b",
+      "iter": "iter_0101",
+      "train_tar": 95.6,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b/iter_0101/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b",
+      "iter": "iter_0096",
+      "train_tar": 95.6,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b/iter_0096/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b",
+      "iter": "iter_0058",
+      "train_tar": 95.6,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b/iter_0058/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b",
+      "iter": "iter_0043",
+      "train_tar": 95.6,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b/iter_0043/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b",
+      "iter": "iter_0153",
+      "train_tar": 95.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b/iter_0153/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b",
+      "iter": "iter_0086",
+      "train_tar": 95.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b/iter_0086/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b",
+      "iter": "iter_0052",
+      "train_tar": 95.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b/iter_0052/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b",
+      "iter": "iter_0172",
+      "train_tar": 94.4,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b/iter_0172/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b",
+      "iter": "iter_0151",
+      "train_tar": 94.4,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_qwen25_7b/iter_0151/adapter"
+    }
+  ],
+  "llama32_1b": [
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b",
+      "iter": "iter_0106",
+      "train_tar": 98.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b/iter_0106/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b",
+      "iter": "iter_0104",
+      "train_tar": 95.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b/iter_0104/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b",
+      "iter": "iter_0154",
+      "train_tar": 91.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b/iter_0154/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b",
+      "iter": "iter_0092",
+      "train_tar": 90.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b/iter_0092/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b",
+      "iter": "iter_0050",
+      "train_tar": 90.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b/iter_0050/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b",
+      "iter": "iter_0078",
+      "train_tar": 89.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b/iter_0078/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b",
+      "iter": "iter_0151",
+      "train_tar": 88.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b/iter_0151/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b",
+      "iter": "iter_0129",
+      "train_tar": 88.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b/iter_0129/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b",
+      "iter": "iter_0058",
+      "train_tar": 86.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b/iter_0058/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b",
+      "iter": "iter_0052",
+      "train_tar": 85.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b/iter_0052/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b",
+      "iter": "iter_0035",
+      "train_tar": 85.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b/iter_0035/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b",
+      "iter": "iter_0019",
+      "train_tar": 85.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b/iter_0019/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b",
+      "iter": "iter_0025",
+      "train_tar": 84.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b/iter_0025/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b",
+      "iter": "iter_0122",
+      "train_tar": 81.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b/iter_0122/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b",
+      "iter": "iter_0038",
+      "train_tar": 81.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b/iter_0038/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b",
+      "iter": "iter_0146",
+      "train_tar": 80.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b/iter_0146/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b",
+      "iter": "iter_0142",
+      "train_tar": 80.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_1b/iter_0142/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b",
+      "iter": "iter_0010",
+      "train_tar": 86.9,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b/iter_0010/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b",
+      "iter": "iter_0037",
+      "train_tar": 86.2,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b/iter_0037/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b",
+      "iter": "iter_0025",
+      "train_tar": 86.2,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b/iter_0025/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b",
+      "iter": "iter_0019",
+      "train_tar": 85.6,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b/iter_0019/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b",
+      "iter": "iter_0014",
+      "train_tar": 85.6,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b/iter_0014/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b",
+      "iter": "iter_0023",
+      "train_tar": 85.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b/iter_0023/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b",
+      "iter": "iter_0016",
+      "train_tar": 85.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b/iter_0016/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b",
+      "iter": "iter_0052",
+      "train_tar": 84.4,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b/iter_0052/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b",
+      "iter": "iter_0008",
+      "train_tar": 84.4,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b/iter_0008/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b",
+      "iter": "iter_0090",
+      "train_tar": 83.1,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b/iter_0090/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b",
+      "iter": "iter_0017",
+      "train_tar": 81.2,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b/iter_0017/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b",
+      "iter": "iter_0000",
+      "train_tar": 81.2,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b/iter_0000/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b",
+      "iter": "iter_0137",
+      "train_tar": 80.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b/iter_0137/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b",
+      "iter": "iter_0030",
+      "train_tar": 80.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b/iter_0030/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b",
+      "iter": "iter_0013",
+      "train_tar": 80.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_1b/iter_0013/adapter"
+    }
+  ],
+  "llama32_3b": [
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b",
+      "iter": "iter_0169",
+      "train_tar": 100.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b/iter_0169/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b",
+      "iter": "iter_0145",
+      "train_tar": 100.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b/iter_0145/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b",
+      "iter": "iter_0137",
+      "train_tar": 100.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b/iter_0137/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b",
+      "iter": "iter_0114",
+      "train_tar": 100.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b/iter_0114/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b",
+      "iter": "iter_0113",
+      "train_tar": 100.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b/iter_0113/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b",
+      "iter": "iter_0106",
+      "train_tar": 100.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b/iter_0106/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b",
+      "iter": "iter_0082",
+      "train_tar": 100.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b/iter_0082/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b",
+      "iter": "iter_0042",
+      "train_tar": 100.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b/iter_0042/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b",
+      "iter": "iter_0146",
+      "train_tar": 99.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b/iter_0146/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b",
+      "iter": "iter_0144",
+      "train_tar": 99.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b/iter_0144/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b",
+      "iter": "iter_0124",
+      "train_tar": 99.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b/iter_0124/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b",
+      "iter": "iter_0116",
+      "train_tar": 99.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b/iter_0116/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b",
+      "iter": "iter_0115",
+      "train_tar": 99.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b/iter_0115/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b",
+      "iter": "iter_0110",
+      "train_tar": 99.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b/iter_0110/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b",
+      "iter": "iter_0092",
+      "train_tar": 99.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b/iter_0092/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b",
+      "iter": "iter_0077",
+      "train_tar": 99.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b/iter_0077/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b",
+      "iter": "iter_0063",
+      "train_tar": 99.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b/iter_0063/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b",
+      "iter": "iter_0059",
+      "train_tar": 99.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b/iter_0059/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b",
+      "iter": "iter_0165",
+      "train_tar": 98.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b/iter_0165/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b",
+      "iter": "iter_0139",
+      "train_tar": 98.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama32_3b/iter_0139/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b",
+      "iter": "iter_0149",
+      "train_tar": 100.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b/iter_0149/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b",
+      "iter": "iter_0145",
+      "train_tar": 99.4,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b/iter_0145/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b",
+      "iter": "iter_0143",
+      "train_tar": 99.4,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b/iter_0143/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b",
+      "iter": "iter_0136",
+      "train_tar": 99.4,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b/iter_0136/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b",
+      "iter": "iter_0103",
+      "train_tar": 99.4,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b/iter_0103/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b",
+      "iter": "iter_0069",
+      "train_tar": 98.8,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b/iter_0069/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b",
+      "iter": "iter_0189",
+      "train_tar": 98.1,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b/iter_0189/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b",
+      "iter": "iter_0167",
+      "train_tar": 98.1,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b/iter_0167/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b",
+      "iter": "iter_0151",
+      "train_tar": 98.1,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b/iter_0151/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b",
+      "iter": "iter_0100",
+      "train_tar": 98.1,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b/iter_0100/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b",
+      "iter": "iter_0173",
+      "train_tar": 97.5,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b/iter_0173/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b",
+      "iter": "iter_0157",
+      "train_tar": 97.5,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b/iter_0157/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b",
+      "iter": "iter_0155",
+      "train_tar": 97.5,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b/iter_0155/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b",
+      "iter": "iter_0129",
+      "train_tar": 97.5,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b/iter_0129/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b",
+      "iter": "iter_0120",
+      "train_tar": 97.5,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b/iter_0120/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b",
+      "iter": "iter_0063",
+      "train_tar": 97.5,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b/iter_0063/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b",
+      "iter": "iter_0032",
+      "train_tar": 97.5,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b/iter_0032/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b",
+      "iter": "iter_0110",
+      "train_tar": 96.9,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b/iter_0110/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b",
+      "iter": "iter_0019",
+      "train_tar": 96.9,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b/iter_0019/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b",
+      "iter": "iter_0095",
+      "train_tar": 96.2,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_232416_llama32_3b/iter_0095/adapter"
+    }
+  ],
+  "llama31_8b": [
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b",
+      "iter": "iter_0154",
+      "train_tar": 100.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b/iter_0154/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b",
+      "iter": "iter_0166",
+      "train_tar": 99.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b/iter_0166/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b",
+      "iter": "iter_0148",
+      "train_tar": 99.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b/iter_0148/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b",
+      "iter": "iter_0116",
+      "train_tar": 99.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b/iter_0116/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b",
+      "iter": "iter_0108",
+      "train_tar": 99.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b/iter_0108/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b",
+      "iter": "iter_0165",
+      "train_tar": 98.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b/iter_0165/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b",
+      "iter": "iter_0152",
+      "train_tar": 98.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b/iter_0152/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b",
+      "iter": "iter_0151",
+      "train_tar": 98.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b/iter_0151/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b",
+      "iter": "iter_0143",
+      "train_tar": 98.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b/iter_0143/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b",
+      "iter": "iter_0126",
+      "train_tar": 98.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b/iter_0126/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b",
+      "iter": "iter_0122",
+      "train_tar": 98.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b/iter_0122/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b",
+      "iter": "iter_0117",
+      "train_tar": 98.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b/iter_0117/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b",
+      "iter": "iter_0134",
+      "train_tar": 97.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b/iter_0134/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b",
+      "iter": "iter_0109",
+      "train_tar": 97.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b/iter_0109/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b",
+      "iter": "iter_0093",
+      "train_tar": 97.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b/iter_0093/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b",
+      "iter": "iter_0088",
+      "train_tar": 97.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b/iter_0088/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b",
+      "iter": "iter_0155",
+      "train_tar": 96.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b/iter_0155/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b",
+      "iter": "iter_0137",
+      "train_tar": 96.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b/iter_0137/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b",
+      "iter": "iter_0118",
+      "train_tar": 96.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b/iter_0118/adapter"
+    },
+    {
+      "run_dir": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b",
+      "iter": "iter_0102",
+      "train_tar": 96.0,
+      "adapter": "/path/to/workspace/rl_runs/multi_rl_260623_113953_llama31_8b/iter_0102/adapter"
+    }
+  ]
+}

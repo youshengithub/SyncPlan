@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Environment variables / secrets
+.env
+.env.*
+configs/overcooked.yaml
+
+# Training / distillation run outputs (large)
+runs/
+
+# Model artifacts (ONNX / checkpoints)
+*.onnx
+*.ckpt
+*.pt
+*.pth
+eia/onnx_model/
+
+# Misc
+*.bak

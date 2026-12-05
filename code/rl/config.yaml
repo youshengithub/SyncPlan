@@ -1,0 +1,145 @@
+# ============================================================
+# LLM Chain RL 全局配置文件
+# ============================================================
+# 本文件用于集中管理所有运行时配置，避免每次都 export 环境变量。
+#
+# 优先级（从高到低）：
+#   1. 环境变量（如 LLM_CHAIN_RL_MASTER_NODE=xxx）
+#   2. 本配置文件中的值
+#   3. 代码中的默认值
+#
+# 配置文件查找顺序：
+#   1. 环境变量 LLM_CHAIN_RL_CONFIG 指定的路径
+#   2. 当前工作目录下的 config.yaml
+#   3. 项目根目录下的 config.yaml
+#   4. 共享盘 ${SHARED_ROOT}/config.yaml
+#
+# 使用方式：
+#   - 直接修改本文件，启动时自动加载
+#   - 或指定路径：export LLM_CHAIN_RL_CONFIG=/path/to/config.yaml
+
+# ----------------------------------------------------------
+# 集群节点配置
+# ----------------------------------------------------------
+
+# 主节点 IP（Orchestrator 运行的节点）
+# 其他节点启动 Worker Agent 后会自动注册，无需手动维护节点列表
+master_node: "29.77.192.17"
+
+# Worker Agent HTTP 端口
+worker_agent_port: 8090
+
+# GPU Plan（仅作为 fallback，优先使用节点自动注册）
+# 格式："<host>:<gpu_range>,<host>:<gpu_range>,..."
+# gpu_plan: "29.77.192.17:0-7,29.77.193.174:0-7,29.77.213.174:0-7,29.77.192.90:0-7"
+
+# ----------------------------------------------------------
+# 共享盘配置
+# ----------------------------------------------------------
+
+# 共享盘根路径
+shared_root: "/path/to/workspace"
+
+# 共享盘剩余空间阈值（GB）
+# shared_disk_free_gb_threshold: 100
+
+# ----------------------------------------------------------
+# 模型路径
+# ----------------------------------------------------------
+
+# Base 模型路径
+base_model_path: "/path/to/models/Qwen2.5-7B-Instruct"
+
+# 预训练合并模型路径（SFT LoRA merged with base, 作为 RL 训练初始权重）
+lora_init_path: "/path/to/workspace/runs/sftv3_merged_qwen25_7b"
+
+# 训练时使用的模型本地路径（各节点本地磁盘上的 merged 模型副本，加载更快）
+# 为空则回退到 lora_init_path
+train_model_path: "/path/to/workspace/models/sftv3_merged_qwen25_7b"
+
+# GRPO 训练输出根目录
+grpo_output_root: "/path/to/workspace/runs/"
+
+# ----------------------------------------------------------
+# 分布式训练配置
+# ----------------------------------------------------------
+
+# 每台机器使用的 GPU 数
+train_gpus_per_node: 4
+
+# 训练使用的 GPU ID（逗号分隔）。为空则使用全部 GPU。
+# 当 planner 占用 0-3 号卡时，训练只用 4-7 号卡
+train_gpu_ids: "4,5,6,7"
+
+# 主节点通信端口
+train_master_port: 29500
+
+# 训练超时时间（秒）
+train_timeout_s: 3600
+
+# 训练启动模式: "http" | "pdsh"
+# http: 通过 Worker Agent HTTP 接口启动（无需 SSH 免密）
+# pdsh: 通过 SSH 在各节点启动（需要免密登录）
+# train_launch_mode: "http"
+
+# ----------------------------------------------------------
+# Chain / Rollout 生成配置
+# ----------------------------------------------------------
+
+# 后端选择: "rule" | "llm"
+# chain_generator_backend: "rule"
+
+# Worker Agent rollout 模块：
+# - llm_chain_rl.worker.rollout_real：默认整局 v103 rollout
+# - llm_chain_rl.worker.rollout_abs_grpo：从已有 abs 池采事件，多 generation rollout，直接产出 grpo_data.jsonl
+rollout_module: "llm_chain_rl.worker.rollout_abs_grpo"
+
+# abs-grpo rollout 参数（rollout_module=llm_chain_rl.worker.rollout_abs_grpo 时使用）
+abs_grpo_path: "/path/to/workspace/llm_planner/grpo_abs_rollout.py"
+llm_planner_python: "/path/to/workspace/anaconda3/envs/planner/bin/python"
+abs_grpo_abs_dir: "/path/to/workspace/abs_for_test"
+abs_grpo_events: 10
+abs_grpo_generations: 10
+abs_grpo_random_start_min: 1
+abs_grpo_random_start_max: 12000
+abs_grpo_event_wait_frames: 3000
+abs_grpo_rollout_max_event_frames: 900
+abs_grpo_proxy_port_base: 25900
+abs_grpo_allowed_event_types: "Gank"
+abs_grpo_llm_url: "http://127.0.0.1:8000/v1"
+rule_gen_llm_model: "rl_adapter"
+rule_gen_llm_temperature: 0.7
+rule_gen_llm_max_tokens: 4096
+
+# ----------------------------------------------------------
+# Inference Server
+# ----------------------------------------------------------
+
+# vLLM 推理服务端口
+inference_server_port: 8000
+
+# ----------------------------------------------------------
+# Orchestrator 控制
+# ----------------------------------------------------------
+
+# 每个 stage 最大重试次数
+# 测试 1 个 episode 时建议设为 0，避免 rollout 超时后重复提交同一个 episode
+orch_stage_max_retries: 0
+
+# 最少完成的 episode 数
+# 与 --episodes-per-iter=1 配套：完成 1 个 episode 即进入 REWARD/TRAIN
+min_completed_episodes: 1
+
+# Rollout 阶段超时时间（秒）
+# 真实 v103 rollout 可能超过默认 2400s，这里放宽到 2 小时
+rollout_timeout_s: 7200
+
+# 失败配额
+failure_quota: 4
+
+# ----------------------------------------------------------
+# Reward 配置
+# ----------------------------------------------------------
+
+# Reward 计算器类名
+# reward_calculator_class: "llm_chain_rl.reward.real_calculator.RealRewardCalculator"

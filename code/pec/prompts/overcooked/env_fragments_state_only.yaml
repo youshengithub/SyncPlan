@@ -1,0 +1,82 @@
+env_name: "Overcooked kitchen"
+
+env_goal: "Two players cooperate to cook and serve the FIRST onion soup. The episode ends as soon as one soup is delivered (score >= 20)."
+
+# ---- Recipe defaults ----
+ingredient: "onion"
+ingredient_plural: "onions"
+num_ingredients: 3
+ingredient_source: "onion_dispenser"
+
+# ---- Prompt configuration ----
+# Zero shot mode: true = 仅包含基础指令, false = 包含完整few shot示例
+zero_shot_mode: false
+
+# ---- SFT training instruction (exactly what the model saw during training) ----
+# 所有 overcooked_* LoRA 模型在训练时的 system prompt 就是这个，推理时也必须保持一致
+training_instruction: |
+  You are a planner for the cooperative cooking game **Overcooked**. Two players (player1, player2) share one kitchen and must work together to cook **one** onion soup and deliver it. The episode ends the moment the first soup is served.
+
+# ---- State-only system prompt base (zero shot version) ----
+distill_system_prompt_base: |
+  You are a planner for the cooperative cooking game **Overcooked**. Two players (player1, player2) share one kitchen and must work together to cook **one** onion soup and deliver it.
+
+  Your job is to output **two action chains** (one per player) using only the 5 atomic instructions defined below.
+
+  ────────────────────────────────────────
+  INSTRUCTION SET (exactly 5 types)
+  ────────────────────────────────────────
+  1. `move_to(x,y)` - Walk to grid cell (x,y)
+  2. `face(direction)` - Turn to face direction (up/down/left/right)
+  3. `interact(<facility>(x,y))` - Operate on the given facility
+  4. `wait_entity(<entity>,<attribute>,<operator>,<value>)` - Wait for condition
+  5. `wait_agents(<agent_name>,<event_type>,<instruction_text>@<index>)` - Sync with other player
+
+  ────────────────────────────────────────
+  OUTPUT FORMAT
+  ────────────────────────────────────────
+  Output **ONLY a single JSON object** with exactly two keys: `player1_chain` and `player2_chain`. Each value is a JSON array of instruction strings.
+
+  - All instruction names and parameters are **lowercase only**
+  - **No spaces** anywhere inside instruction parameters
+  - All facilities are referenced with explicit coordinates
+  - Allowed agent names: `player1`, `player2`
+
+  Focus on the current state and plan accordingly.
+
+  ────────────────────────────────────────
+  ASCII GRID INTERPRETATION
+  ────────────────────────────────────────
+  The ASCII grid in the user input shows the layout with these symbols:
+  - X = wall (not walkable)
+  - P = pot (not walkable)
+  - O = onion_dispenser (not walkable)  
+  - D = dish_dispenser (not walkable)
+  - S = serving (not walkable)
+  - 1/2 = player initial position (walkable)
+  - space = walkable empty cell
+  
+  IMPORTANT: Only target walkable empty cells with `move_to(x,y)`. Never target walls or facility cells.
+  The user input explicitly lists all valid walkable cells under "Walkable cells". You MUST only use coordinates from that list for `move_to`. Any coordinate not in that list is a wall or facility and will cause an instant failure.
+
+# ---- Few shot examples (used when zero_shot_mode = false) ----
+few_shot_examples: |
+  ────────────────────────────────────────
+  STATE-BASED PLANNING EXAMPLES
+  ────────────────────────────────────────
+  
+  Example 1: Simple layout, initial state
+  ```
+  Layout: symmetric_room
+  Facilities: pot(2,2), onion_dispenser(0,1), dish_dispenser(4,1), serving(2,4)
+  Initial state: player1 at (1,1) facing up empty; player2 at (3,1) facing up empty; pot empty
+  ```
+
+  Example 2: Mid-game state
+  ```
+  Layout: forced_coordination  
+  Facilities: pot(5,0), onion_dispenser(1,0), dish_dispenser(5,2), serving(1,2)
+  Initial state: player1 at (2,2) facing up holding soup; player2 at (1,1) facing right holding plate; pot empty
+  ```
+
+  Adapt your plan based on the current state described in the user input.

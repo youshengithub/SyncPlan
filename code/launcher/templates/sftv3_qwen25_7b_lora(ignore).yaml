@@ -1,0 +1,68 @@
+# ===========================================================================
+# sftv3_qwen25_7b_lora.yaml
+#   Smoke-test 训练配置：Qwen2.5-7B-Instruct + LoRA + sft_data (stfv3)
+#
+#   投递（工作机）：
+#     cd /path/to/dist_launcher
+#     # 1) 单机冒烟（推荐先跑这个，gpu2 是当前 rank=0/master）：
+#     bash scripts/submit_job.sh templates/sftv3_qwen25_7b_lora.yaml \
+#         --nnodes 1 --nodes gpu2 \
+#         --wandb-project hok_vla_sft \
+#         --wandb-name sftv3_lora_qwen25_7b__smoke
+#     # 2) 跑通后再扩到 3 机（记得改 output_dir 避免覆盖）：
+#     bash scripts/submit_job.sh templates/sftv3_qwen25_7b_lora.yaml \
+#         --nnodes 3 \
+#         --wandb-project hok_vla_sft \
+#         --wandb-name sftv3_lora_qwen25_7b__3nodes
+# ===========================================================================
+
+### Model -------------------------------------------------------------------
+model_name_or_path: /path/to/nas/models/Qwen2.5-7B-Instruct
+trust_remote_code: true
+flash_attn: fa2             # 开启 FlashAttention 2（未安装时 LLaMA-Factory 会自动回退 SDPA 并报 warning）
+# 注意：bs=8 × seqlen=8192 + 关 grad-ckpt 实测会 OOM（94+/95 GB），改回开启
+disable_gradient_checkpointing: false  # 开启激活重计算，省 ~60% 激活显存
+
+### Method ------------------------------------------------------------------
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 32
+lora_alpha: 64
+lora_dropout: 0.05
+lora_target: all
+
+### Dataset -----------------------------------------------------------------
+dataset_dir: /path/to/data/sft_dataset/10_fixed_heros/loop50k_eg-ar-3-1_t10_sp07/run_20260518_100136
+dataset: hok_sft__10_fixed_heros__loop50k_eg-ar-3-1_t10_sp07__loop_continue_no_action,hok_sft__10_fixed_heros__loop50k_eg-ar-3-1_t10_sp07__loop_continue_with_action,hok_sft__10_fixed_heros__loop50k_eg-ar-3-1_t10_sp07__loop_exit,hok_sft__10_fixed_heros__loop50k_eg-ar-3-1_t10_sp07__loop_success
+template: qwen
+cutoff_len: 16384
+overwrite_cache: true
+preprocessing_num_workers: 8
+dataloader_num_workers: 4   # 防止 dataloader 成瓶颈
+
+### Output ------------------------------------------------------------------
+output_dir: /path/to/workspace/runs/sftv3_lora_qwen25_7b_10heros_loop50k
+logging_steps: 10
+save_steps: 200
+save_total_limit: 3
+overwrite_output_dir: true
+plot_loss: true
+report_to: wandb            # 启动器自动注入 WANDB_API_KEY / PROJECT / NAME / MODE
+
+### Train -------------------------------------------------------------------
+# H20 96GB 稳健配置：单卡 bs=4 * accum=4 * 8 卡 = effective batch 128（与原配置等效）
+per_device_train_batch_size: 2
+gradient_accumulation_steps: 4
+learning_rate: 1.0e-4
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true
+ddp_timeout: 180000000
+
+### Eval --------------------------------------------------------------------
+eval_dataset: hok_sft__10_fixed_heros__loop50k_eg-ar-3-1_t10_sp07__test__loop_continue_no_action,hok_sft__10_fixed_heros__loop50k_eg-ar-3-1_t10_sp07__test__loop_continue_with_action,hok_sft__10_fixed_heros__loop50k_eg-ar-3-1_t10_sp07__test__loop_exit,hok_sft__10_fixed_heros__loop50k_eg-ar-3-1_t10_sp07__test__loop_success
+per_device_eval_batch_size: 4
+eval_strategy: steps        # 老版 LLaMA-Factory 用 evaluation_strategy；新版用 eval_strategy
+eval_steps: 200

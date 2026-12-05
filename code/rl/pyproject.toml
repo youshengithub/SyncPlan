@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm_chain_rl"
+version = "0.1.0"
+description = "Fixed-match GRPO training pipeline for LLM-based chain generation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary" }
+authors = [{ name = "seanyou" }]
+
+# 仅在此处声明"使用本包必需的最小依赖"。
+# 训练 / 推理实际部署所需的钉死版本，统一记录于 requirements.txt，
+# 部署时使用 `pip install -r requirements.txt` 优先安装，再 `pip install -e .`。
+dependencies = [
+    "pydantic>=2.0,<3",
+    "pyyaml>=6.0",
+    "filelock>=3.12",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0",
+    "pyarrow>=14.0",
+]
+
+[project.scripts]
+llm-chain-rl-orchestrator = "llm_chain_rl.orchestrator.main:main"
+llm-chain-rl-to-grpo = "llm_chain_rl.trainer.to_grpo_dataset:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["llm_chain_rl*"]
+exclude = ["tests*", "docs*", "scripts*"]

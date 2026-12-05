@@ -1,0 +1,69 @@
+# ===========================================================================
+# overcooked_qwen25_14b_lora.yaml
+#   LLaMA-Factory 训练样板：Qwen2.5-14B-Instruct + LoRA + Overcooked SFT
+#
+#   投递（工作机）：
+#     cd /path/to/dist_launcher
+#     # 1) 单机冒烟（1 节点）：
+#     bash scripts/submit_job.sh templates/overcooked_qwen25_14b_lora.yaml \
+#         --nnodes 1 --nodes gpu4 \
+#         --wandb-project overcooked_sft \
+#         --wandb-name qwen25_14b_lora_smoke
+#     # 2) 多节点正式训练（建议 ≥2 节点）：
+#     bash scripts/submit_job.sh templates/overcooked_qwen25_14b_lora.yaml \
+#         --nnodes 4 \
+#         --wandb-project overcooked_sft \
+#         --wandb-name qwen25_14b_lora_v1
+# ===========================================================================
+
+### Model -------------------------------------------------------------------
+model_name_or_path: /path/to/models/Qwen2.5-14B-Instruct
+trust_remote_code: true
+flash_attn: fa2
+
+### Method ------------------------------------------------------------------
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 32
+lora_alpha: 64
+lora_dropout: 0.05
+lora_target: all
+disable_gradient_checkpointing: false
+
+### Dataset -----------------------------------------------------------------
+dataset_dir: /path/to/workspace/datasets/overcooked
+dataset: overcooked_sft
+template: qwen
+cutoff_len: 4096
+overwrite_cache: true
+preprocessing_num_workers: 8
+dataloader_num_workers: 4
+
+### Output ------------------------------------------------------------------
+output_dir: /path/to/workspace/runs/overcooked_qwen25_14b_lora_v1   # ⚠️ 每次必改
+logging_steps: 10
+save_steps: 200
+save_total_limit: 3
+overwrite_output_dir: true
+plot_loss: true
+report_to: wandb
+
+### Train -------------------------------------------------------------------
+# H20 96GB × N 卡：14B 模型
+# 单卡 bs=1 * accum=16 * 8卡 * N节点 = effective batch 128×N
+# 14B 显存较大，建议开启 gradient_checkpointing 并使用 ≥2 节点
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 16
+learning_rate: 5.0e-5
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.05
+bf16: true
+ddp_timeout: 180000000
+
+### Eval --------------------------------------------------------------------
+val_size: 0.05
+per_device_eval_batch_size: 1
+eval_strategy: steps
+eval_steps: 200

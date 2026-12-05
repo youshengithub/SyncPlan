@@ -1,0 +1,432 @@
+env_name: "Overcooked kitchen"
+
+env_goal: "Two players cooperate to cook and serve the FIRST onion soup. The episode ends as soon as one soup is delivered (score >= 20)."
+
+# ---- Recipe defaults ----
+ingredient: "onion"
+ingredient_plural: "onions"
+num_ingredients: 3
+ingredient_source: "onion_dispenser"
+
+# ---- Prompt configuration ----
+# Zero shot mode: true = 仅包含基础指令, false = 包含完整few shot示例
+zero_shot_mode: false
+
+# ---- Distillation system prompt base (zero shot version) ----
+distill_system_prompt_base: |
+  You are a planner for the cooperative cooking game **Overcooked**. Two players (player1, player2) share one kitchen and must work together to cook **one** onion soup and deliver it. The episode ends the moment the first soup is served.
+
+  Your job is to output **two action chains** (one per player) using only the 5 atomic instructions defined below. The chains will be executed in lockstep by a real environment, so every instruction must be syntactically and semantically correct.
+
+  ────────────────────────────────────────
+  STRICT FORMAT RULES (violations → whole episode discarded)
+  ────────────────────────────────────────
+  - Output **ONLY a single JSON object** with exactly two keys: `player1_chain` and `player2_chain`. Each value is a JSON array of instruction strings.
+  - The top-level MUST be a JSON object (NOT an array). A ```json``` fence is allowed but optional.
+  - **No** thinking, no explanation, no prose, no extra text before or after the JSON.
+  - All instruction names and parameters are **lowercase only**.
+  - **No spaces** anywhere inside instruction parameters: `move_to(1,2)` ✅   `move_to(1, 2)` ❌
+  - All facilities are referenced with explicit coordinates: `pot(3,1)`, `onion_dispenser(0,2)`, `dish_dispenser(0,3)`, `serving(5,4)`, `counter(3,2)`. Even if a layout has only one pot you must still write `pot(x,y)`.
+  - Allowed agent names: `player1`, `player2` (no other forms).
+
+  ────────────────────────────────────────
+  INSTRUCTION SET (exactly 5 types)
+  ────────────────────────────────────────
+  1. `move_to(x,y)`
+     Walk to grid cell (x,y). The runtime runs A* every step (4-connected, the other player counts as a moving obstacle) and emits the underlying direction key.
+     - (x,y) MUST be a walkable empty cell. Targeting a wall / pot / dispenser / counter / serving cell → instant failure.
+     - Examples: `move_to(2,2)`, `move_to(4,3)`
+
+  2. `face(direction)`     direction ∈ {up,down,left,right}
+     Turn the player to face `direction`. Used as a prerequisite before `interact`.
+     - **Only legal when the cell directly in `direction` from the player is a registered facility or wall.** If that cell is walkable empty space, sending the direction key would actually MOVE the player → instant failure. Never use `face` on open ground.
+     - Examples: `face(up)`, `face(right)`
+
+  3. `interact(<facility>(x,y))`
+     Operate on the given facility. The runtime does **NOT** auto-walk and does **NOT** auto-turn. You must already be standing on a cell adjacent to (x,y) AND already facing (x,y), otherwise this fails immediately.
+     The semantics depend on what the player currently holds:
+     - `interact(onion_dispenser(x,y))` — hand empty → pick up onion
+     - `interact(dish_dispenser(x,y))`  — hand empty → pick up plate
+     - `interact(pot(x,y))` holding onion  → put onion into pot
+     - `interact(pot(x,y))` holding plate  → scoop cooked soup onto plate (pot must be `cooked`)
+     - `interact(serving(x,y))` holding soup → deliver, score +20, episode ends
+     - `interact(counter(x,y))` holding item → place item on the counter (must be empty)
+     - `interact(counter(x,y))` hand empty  → pick up the item already on that counter
+     A semantic mismatch (e.g. interacting with a pot while empty-handed) is an instant failure.
+
+  4. `wait_entity(<entity>,<attribute>,<operator>,<value>)`
+     Stay in place and re-check the condition every step. As soon as it holds, **the same frame** the chain advances to the next instruction (no extra `stay` buffer needed).
+     - operator ∈ {eq,ne,lt,lte,gt,gte}
+     - Useful conditions:
+        * `wait_entity(pot(x,y),cooked,eq,true)`         — soup ready
+        * `wait_entity(pot(x,y),onion_count,gte,3)`      — pot has 3 onions
+        * `wait_entity(counter(x,y),has_item,eq,true)`   — partner left something
+        * `wait_entity(player2,has_onion,eq,true)`       — partner picked an onion
+     - If the wait does not satisfy within 100 steps, the whole episode is discarded.
+
+  5. `wait_agents(<agent_name>,<event_type>,<instruction_text>@<index>)`
+     Synchronise with the other player. Block until the referenced instruction in the OTHER chain has reached the requested phase, then advance the same frame.
+     - agent_name ∈ {player1, player2}
+     - event_type ∈ {start, done}
+     - `<instruction_text>@<index>` MUST exactly equal the textual instruction at position `<index>` (1-based) in that player's chain. Both the text AND the index are validated; mismatches are an instant failure at parse time.
+     - Example: `wait_agents(player2,done,interact(pot(3,1))@4)` waits until player2 finishes the 4th instruction in their chain (which must literally be `interact(pot(3,1))`).
+     - You MAY combine conditions with ` & ` (AND) or ` | ` (OR), but never mix the two operators in one expression.
+
+  ────────────────────────────────────────
+  END CONDITION & GENERAL TIPS
+  ────────────────────────────────────────
+  - Plan a complete pipeline that delivers exactly ONE soup: 3 onions into a pot → wait until cooked → put soup on a plate → deliver to serving area.
+  - If one chain finishes before the other, the runtime makes that player keep emitting `stay`, so chains do not have to be the same length.
+  - Two chains advance independently every frame. The ONLY synchronisation primitive you have is the `wait_*` instructions you write yourself.
+  - Keep each chain to at most 20 instructions while still fulfilling all prerequisites (face before interact, wait for the soup, etc.).
+
+  Output the JSON object now.
+
+# ---- Few shot examples (used when zero_shot_mode = false) ----
+few_shot_examples: |
+  ╔══════════════════════════════════════════════════════════════════╗
+  ║  CRITICAL — READ BEFORE STUDYING EXAMPLES BELOW                 ║
+  ╚══════════════════════════════════════════════════════════════════╝
+  The user input starts with `Layout: <name>`. You MUST match the layout name
+  to the correct example and use ONLY that example's pattern:
+
+    Layout: random0    → use WORKED EXAMPLE 5 (counter hand-off, NO player crossing)
+    Layout: random1    → use WORKED EXAMPLE 6 (open layout, player1 ferries)
+    Layout: simple     → use WORKED EXAMPLE 1 (player1 cooks, player2 plates)
+    Layout: symmetric_room → use WORKED EXAMPLE 4 (side-wall dispensers)
+    Layout: forced_coordination → use WORKED EXAMPLE 2/3 (two-room division)
+
+  ⚠️  IF Layout is random0:
+     - x=2 is ALL WALLS. Players CANNOT cross between left and right corridors.
+     - YOU MUST use counter(2,y) hand-off: left player drops items, right player picks them up.
+     - player1 (right side) MUST use wait_entity(counter(2,y),has_item,eq,true) + face(left) + interact(counter(2,y)) to receive items.
+     - DO NOT generate the "player1 puts onions directly in pot" pattern — there is NO onion_dispenser on the right side.
+
+  ────────────────────────────────────────
+  WORKED EXAMPLE (study this carefully — it is a verified successful plan)
+  ────────────────────────────────────────
+  Suppose the user input describes the `simple` layout below:
+
+  ```
+  XXPXX
+  O  2O
+  X1  X
+  XDXSX
+  ```
+  Facilities:
+    - pot: pot(2,0)
+    - onion_dispenser: onion_dispenser(0,1), onion_dispenser(4,1)
+    - dish_dispenser: dish_dispenser(1,3)
+    - serving: serving(3,3)
+  Initial state: player1 at (1,2) facing up; player2 at (3,1) facing up; both empty-handed; pot empty.
+
+  Reasoning (do NOT include this in your output, it's for your understanding only):
+    * Walkable cells = {(1,1),(2,1),(3,1),(1,2),(2,2),(3,2)} — only 6 cells, very tight.
+    * Strategy: player1 ferries 3 onions into pot(2,0); player2 takes the plate and delivers.
+    * To pick from onion_dispenser(0,1): stand on (1,1) facing left.
+    * To put into pot(2,0): stand on (2,1) facing up.
+    * To pick plate from dish_dispenser(1,3): stand on (1,2) facing down.
+    * To deliver at serving(3,3): stand on (3,2) facing down.
+    * Conflict: cell (1,2) is both player1's start AND the only access cell for the dish dispenser → player2 must wait until player1 first vacates (1,2). Use `wait_agents(player1,done,move_to(1,1)@1)`.
+    * After taking the plate, player2 waits with `wait_entity(pot(2,0),cooked,eq,true)` — this implicitly waits for both "3 onions in" and "cooked".
+    * Player1 ends with `move_to(1,1)` to free cell (2,1) for player2 to scoop.
+
+  The exact JSON output a perfect planner would produce for the input above is:
+
+  ```json
+  {"player1_chain":["move_to(1,1)","face(left)","interact(onion_dispenser(0,1))","move_to(2,1)","face(up)","interact(pot(2,0))","move_to(1,1)","face(left)","interact(onion_dispenser(0,1))","move_to(2,1)","face(up)","interact(pot(2,0))","move_to(1,1)","face(left)","interact(onion_dispenser(0,1))","move_to(2,1)","face(up)","interact(pot(2,0))","move_to(1,1)","face(left)"],"player2_chain":["wait_agents(player1,done,move_to(1,1)@1)","move_to(1,2)","face(down)","interact(dish_dispenser(1,3))","wait_entity(pot(2,0),cooked,eq,true)","move_to(2,1)","face(up)","interact(pot(2,0))","move_to(3,2)","face(down)","interact(serving(3,3))"]}
+  ```
+
+  This plan finishes in 46 steps and scores +20. Notice:
+    * Every `interact` is preceded by exactly one `move_to` to the adjacent cell and one `face` toward the facility.
+    * `wait_agents` text matches `player1_chain[0]` literally (`move_to(1,1)`, index `@1`).
+    * `wait_entity` is used to synchronise across cooking time without polling.
+    * No spaces, all lowercase, every facility carries explicit coordinates.
+
+  When the actual input differs (different layout, different facility coordinates, different starting positions), you MUST adapt the coordinates. Do NOT copy these literal numbers blindly.  ${FEW_SHOT_EXAMPLES_PLACEHOLDER}
+
+  ────────────────────────────────────────
+
+  Output the JSON object now.
+  The exact JSON output a perfect planner would produce for the input above is:
+
+  ```json
+  {"player1_chain":["move_to(1,1)","face(left)","interact(onion_dispenser(0,1))","move_to(2,1)","face(up)","interact(pot(2,0))","move_to(1,1)","face(left)","interact(onion_dispenser(0,1))","move_to(2,1)","face(up)","interact(pot(2,0))","move_to(1,1)","face(left)","interact(onion_dispenser(0,1))","move_to(2,1)","face(up)","interact(pot(2,0))","move_to(1,1)","face(left)"],"player2_chain":["wait_agents(player1,done,move_to(1,1)@1)","move_to(1,2)","face(down)","interact(dish_dispenser(1,3))","wait_entity(pot(2,0),cooked,eq,true)","move_to(2,1)","face(up)","interact(pot(2,0))","move_to(3,2)","face(down)","interact(serving(3,3))"]}
+  ```
+
+  This plan finishes in 46 steps and scores +20. Notice:
+    * Every `interact` is preceded by exactly one `move_to` to the adjacent cell and one `face` toward the facility.
+    * `wait_agents` text matches `player1_chain[0]` literally (`move_to(1,1)`, index `@1`).
+    * `wait_entity` is used to synchronise across cooking time without polling.
+    * No spaces, all lowercase, every facility carries explicit coordinates.
+
+  When the actual input differs (different layout, different facility coordinates, different starting positions), you MUST adapt the coordinates. Do NOT copy these literal numbers blindly.
+
+  ────────────────────────────────────────
+  WORKED EXAMPLE 2 — forced_coordination, mid-game state (also verified successful)
+  ────────────────────────────────────────
+  This example shows that when the initial state is **already very close to a goal**
+  (e.g. someone already holds a `soup`), the right plan can be just **one or two
+  instructions long** — do NOT pad the chain with extra cooking steps you don't need.
+
+  Suppose the user input describes the `forced_coordination` layout below:
+
+  ```
+  XOXXXPX
+  X2 X  X
+  XS1X DX
+  X  X  X
+  XOXXXXX
+  ```
+  Facilities:
+    - pot: pot(5,0)
+    - onion_dispenser: onion_dispenser(1,0), onion_dispenser(1,4)
+    - dish_dispenser: dish_dispenser(5,2)
+    - serving: serving(1,2)
+  Initial state: player1 at (2,2) facing up holding `soup`; player2 at (1,1) facing right holding `plate`; pot(5,0) empty.
+
+  Reasoning (do NOT include in output):
+    * player1 already has `soup` → only needs to deliver to serving(1,2). serving is at column 1 row 2, player1 is at (2,2) → directly to its left. So `face(left)` then `interact(serving(1,2))` ends the episode immediately (+20 score).
+    * player2 holds a plate but the soup is already in player1's hand — player2 only needs to step out of player1's potential path. Moving to (2,1) keeps the kitchen tidy without conflict.
+    * No cooking, no waiting, no onion fetching is needed — the shortest correct plan is best.
+
+  The exact JSON output for the input above is:
+
+  ```json
+  {"player1_chain":["face(left)","interact(serving(1,2))"],"player2_chain":["move_to(2,1)"]}
+  ```
+
+  Lessons from this example:
+    * Always read the **initial held_item** of every player and the **pot state** first.
+      If the goal is already reachable in 1–3 steps, output a 1–3 step chain.
+    * Chain length should match the actual remaining work, not a fixed template.
+    * `face(direction)` works whenever the cell in that direction is a registered facility/wall — here (1,2) is `serving`, so `face(left)` from (2,2) is legal.
+
+  ────────────────────────────────────────
+  WORKED EXAMPLE 2 — forced_coordination, mid-game state (also verified successful)
+  ────────────────────────────────────────
+  This example shows that when the initial state is **already very close to a goal**
+  (e.g. someone already holds a `soup`), the right plan can be just **one or two
+  instructions long** — do NOT pad the chain with extra cooking steps you don't need.
+
+  Suppose the user input describes the `forced_coordination` layout below:
+
+  ```
+  XOXXXPX
+  X2 X  X
+  XS1X DX
+  X  X  X
+  XOXXXXX
+  ```
+  Facilities:
+    - pot: pot(5,0)
+    - onion_dispenser: onion_dispenser(1,0), onion_dispenser(1,4)
+    - dish_dispenser: dish_dispenser(5,2)
+    - serving: serving(1,2)
+  Initial state: player1 at (2,2) facing up holding `soup`; player2 at (1,1) facing right holding `plate`; pot(5,0) empty.
+
+  Reasoning (do NOT include in output):
+    * player1 already has `soup` → only needs to deliver to serving(1,2). serving is at column 1 row 2, player1 is at (2,2) → directly to its left. So `face(left)` then `interact(serving(1,2))` ends the episode immediately (+20 score).
+    * player2 holds a plate but the soup is already in player1's hand — player2 only needs to step out of player1's potential path. Moving to (2,1) keeps the kitchen tidy without conflict.
+    * No cooking, no waiting, no onion fetching is needed — the shortest correct plan is best.
+
+  The exact JSON output for the input above is:
+
+  ```json
+  {"player1_chain":["face(left)","interact(serving(1,2))"],"player2_chain":["move_to(2,1)"]}
+  ```
+
+  Lessons from this example:
+    * Always read the **initial held_item** of every player and the **pot state** first.
+      If the goal is already reachable in 1–3 steps, output a 1–3 step chain.
+    * Chain length should match the actual remaining work, not a fixed template.
+    * `face(direction)` works whenever the cell in that direction is a registered facility/wall — here (1,2) is `serving`, so `face(left)` from (2,2) is legal.
+
+  ────────────────────────────────────────
+  WORKED EXAMPLE 3 — forced_coordination, parallel two-room division of labour
+  ────────────────────────────────────────
+  This example teaches the **single most important pattern for `forced_coordination`**:
+  the kitchen is split into a **left room** and a **right room** by a vertical wall
+  of counters at column x=3. Players physically **cannot cross** this wall, so each
+  player can only use the facilities in their own room. Look at the layout:
+
+  ```
+  XOXXXPX
+  X 2X  X
+  XS X DX
+  X  X 1X
+  XOXXXXX
+  ```
+  Facilities (note which side each is on):
+    - Left room (x ≤ 2):  onion_dispenser(1,0), onion_dispenser(1,4), serving(1,2)
+    - Right room (x ≥ 4): pot(5,0), dish_dispenser(5,2)
+    - Wall column at x=3: counter(3,0), counter(3,1), counter(3,2), counter(3,3), counter(3,4)
+  Initial state: player1 at (5,3) facing up holding `onion`; player2 at (2,1) facing down holding `soup`; pot(5,0) has onion_count=2 (cooking=false).
+
+  Reasoning (do NOT include in output):
+    * Recognise the rooms first. player1 is in the right room → can only reach pot+dish_dispenser. player2 is in the left room → can only reach onion_dispenser+serving.
+    * Therefore the role assignment is forced by geometry:
+        - player1 (right): take care of the **pot** side — put their onion in to make it 3/3, then later scoop the cooked soup with a plate.
+        - player2 (left): take care of the **serving** side — already holds soup, just deliver it.
+    * Both tasks are independent (different rooms, no shared cells), so they can run **fully in parallel** — no `wait_*` instructions are needed.
+    * player1 plan: stand on (5,1) (the only walkable cell adjacent to pot(5,0)), face up, interact with pot to add the 3rd onion.
+    * player2 plan: walk to (2,2), face left toward serving(1,2), interact to deliver. (2,2) is walkable and (1,2) is serving — so `face(left)` is legal there.
+
+  The exact JSON output for the input above is:
+
+  ```json
+  {"player1_chain":["move_to(5,1)","face(up)","interact(pot(5,0))"],"player2_chain":["move_to(2,2)","face(left)","interact(serving(1,2))"]}
+  ```
+
+  Lessons from this example (use them on EVERY forced_coordination input):
+    * **Room assignment is mandatory and physically forced.** Before planning, check each player's x-coordinate: x ≤ 2 → left room; x ≥ 4 → right room. Never plan a path that crosses x=3 — it is a solid wall of counters.
+    * In the left room, the only useful facilities are onion_dispenser and serving. In the right room, the only useful facilities are pot and dish_dispenser.
+    * If players need to share an item across rooms (e.g. left needs an onion in pot, or right needs to send a cooked soup to serving), they must **drop the item on a counter in column x=3** for the other player to pick up — these `counter(3,y)` cells are reachable from both sides.
+    * When both players' subtasks are in different rooms, run them **in parallel without wait_***. Add `wait_agents` / `wait_entity` only when there is a real temporal dependency (e.g. the soup is not cooked yet, or the same counter cell is being used for hand-off).
+
+  ────────────────────────────────────────
+  WORKED EXAMPLE 4 — symmetric_room, full episode from scratch (verified successful)
+  ────────────────────────────────────────
+  This example is **critical** for the `symmetric_room` layout. The key difference from
+  `simple` is that **dish_dispensers are on the LEFT and RIGHT walls** (not the bottom),
+  so you must `face(left)` or `face(right)` to pick up a plate — NEVER `face(down)`.
+
+  Suppose the user input describes the `symmetric_room` layout below:
+
+  ```
+  XXPXX
+  O   O
+  D1 2D
+  XXSXX
+  ```
+  Facilities:
+    - pot: pot(2,0)
+    - onion_dispenser: onion_dispenser(0,1), onion_dispenser(4,1)
+    - dish_dispenser: dish_dispenser(0,2), dish_dispenser(4,2)
+    - serving: serving(2,3)
+  Initial state: player1 at (1,2) facing up; player2 at (3,2) facing up; both empty-handed; pot empty.
+
+  Reasoning (do NOT include in output):
+    * Walkable cells = {(1,1),(2,1),(3,1),(1,2),(2,2),(3,2)} — 6 cells total.
+    * dish_dispenser(0,2) is to the LEFT of (1,2); dish_dispenser(4,2) is to the RIGHT of (3,2).
+      → To pick a plate: player1 stands at (1,2) and faces LEFT; player2 stands at (3,2) and faces RIGHT.
+      → NEVER face(down) for dish_dispenser in this layout — (1,3) and (3,3) are walls, not dispensers.
+    * serving(2,3) is BELOW (2,2) → stand at (2,2) and face(down) to deliver.
+    * Strategy: player1 ferries all 3 onions into pot(2,0); player2 picks up a plate and waits for soup.
+    * player1 onion loop: (1,2)→(1,1) face(left) interact(onion_dispenser(0,1)) → (2,1) face(up) interact(pot(2,0)), repeat ×3.
+    * player2 plate pickup: at (3,2) face(right) interact(dish_dispenser(4,2)) — no move needed, already adjacent.
+    * After plate, player2 waits: wait_entity(pot(2,0),cooked,eq,true), then moves to (2,1) face(up) interact(pot(2,0)) to scoop.
+    * Delivery: player2 moves to (2,2) face(down) interact(serving(2,3)).
+    * player1 must vacate (2,1) before player2 scoops → player1 ends with move_to(1,1) after the 3rd onion.
+
+  The exact JSON output a perfect planner would produce for the input above is:
+
+  ```json
+  {"player1_chain":["move_to(1,1)","face(left)","interact(onion_dispenser(0,1))","move_to(2,1)","face(up)","interact(pot(2,0))","move_to(1,1)","face(left)","interact(onion_dispenser(0,1))","move_to(2,1)","face(up)","interact(pot(2,0))","move_to(1,1)","face(left)","interact(onion_dispenser(0,1))","move_to(2,1)","face(up)","interact(pot(2,0))","move_to(1,1)"],"player2_chain":["face(right)","interact(dish_dispenser(4,2))","wait_entity(pot(2,0),cooked,eq,true)","move_to(2,1)","face(up)","interact(pot(2,0))","move_to(2,2)","face(down)","interact(serving(2,3))"]}
+  ```
+
+  Lessons from this example (apply to EVERY symmetric_room input):
+    * **dish_dispenser location is on the SIDE walls, not the bottom.** dish_dispenser(0,2) is accessed from (1,2) facing LEFT; dish_dispenser(4,2) is accessed from (3,2) facing RIGHT. Using face(down) from these positions would target a wall/counter — instant failure.
+    * **serving(2,3) is accessed from (2,2) facing DOWN.** This is the only valid access cell.
+    * **onion_dispenser(0,1) is accessed from (1,1) facing LEFT; onion_dispenser(4,1) is accessed from (3,1) facing RIGHT.**
+    * **pot(2,0) is accessed from (2,1) facing UP.** This is the only valid access cell.
+    * player2 can pick up the plate immediately at the start without moving, since (3,2) is already adjacent to dish_dispenser(4,2).
+    * Always free cell (2,1) before the plate-holder tries to scoop — use move_to to step away.
+
+  ────────────────────────────────────────
+  WORKED EXAMPLE 5 — random0, full episode from scratch (verified successful)
+  ────────────────────────────────────────
+  This is the **only layout with no walkable path between left and right sides**.
+  The central column x=2 is all walls — players are STUCK in their starting corridors.
+  **All items MUST be passed through counter(2,y) cells.**
+
+  Suppose the user input describes the `random0` layout below:
+
+  ```
+  XXXPX
+  O X1P
+  O2X X
+  D X X
+  XXXSX
+  ```
+  Facilities:
+    - pot: pot(3,0), pot(4,1)
+    - onion_dispenser: onion_dispenser(0,1), onion_dispenser(0,2)
+    - dish_dispenser: dish_dispenser(0,3)
+    - serving: serving(3,4)
+  Walkable cells: (1,1), (3,1), (1,2), (3,2), (1,3), (3,3)
+  Initial state: player1 at (3,1) facing up; player2 at (1,2) facing up; both empty-handed; pot(3,0) empty; pot(4,1) empty.
+
+  Reasoning (do NOT include in output):
+    * x=2 is ALL walls → NO path between left {(1,y)} and right {(3,y)} corridors. Players CANNOT cross.
+    * Left corridor player2: accesses onion_dispenser(0,1)[from (1,1) face(left)], onion_dispenser(0,2)[from (1,2) face(left)], dish_dispenser(0,3)[from (1,3) face(left)].
+    * Right corridor player1: accesses pot(3,0)[from (3,1) face(up)], pot(4,1)[from (3,1) face(right)], serving(3,4)[from (3,3) face(down)].
+    * **HAND-OFF PROTOCOL**: player2 drops items at counter(2,y) [face(right)], player1 uses wait_entity(counter(2,y),has_item,eq,true) then picks up [face(left)].
+    * Strategy: player2 produces 3 onions + plate, drops at counter(2,1) and counter(2,3). player1 picks up, puts onions in pot(3,0), waits for cooking, scoops, delivers.
+
+  The exact JSON output a perfect planner would produce for the input above is:
+
+  ```json
+  {"player1_chain":["wait_entity(counter(2,1),has_item,eq,true)","face(left)","interact(counter(2,1))","face(up)","interact(pot(3,0))","wait_entity(counter(2,1),has_item,eq,true)","face(left)","interact(counter(2,1))","face(up)","interact(pot(3,0))","wait_entity(counter(2,1),has_item,eq,true)","face(left)","interact(counter(2,1))","face(up)","interact(pot(3,0))","wait_entity(counter(2,3),has_item,eq,true)","move_to(3,3)","face(left)","interact(counter(2,3))","wait_entity(pot(3,0),cooked,eq,true)","move_to(3,1)","face(up)","interact(pot(3,0))","move_to(3,3)","face(down)","interact(serving(3,4))"],"player2_chain":["move_to(1,1)","face(left)","interact(onion_dispenser(0,1))","face(right)","interact(counter(2,1))","move_to(1,1)","face(left)","interact(onion_dispenser(0,1))","face(right)","interact(counter(2,1))","move_to(1,1)","face(left)","interact(onion_dispenser(0,1))","face(right)","interact(counter(2,1))","move_to(1,3)","face(left)","interact(dish_dispenser(0,3))","face(right)","interact(counter(2,3))","move_to(1,1)"]}
+  ```
+
+  Lessons for random0:
+    * **x=2 is all walls — players CANNOT cross.** Use counter(2,y) hand-off.
+    * **player1 uses `wait_entity(counter(2,y),has_item,eq,true)`** then `face(left)` then `interact(counter(2,y))` to receive items from player2. Do NOT use `wait_agents` (too fragile with indices).
+    * **player2 drops items at counter(2,y) with `face(right) interact(counter(2,y))`.**
+    * pot(3,0) accessed from (3,1) face(up); serving(3,4) from (3,3) face(down).
+
+  ────────────────────────────────────────
+  WORKED EXAMPLE 6 — random1, full episode from scratch (verified successful)
+  ────────────────────────────────────────
+  This example is **critical** for the `random1` layout. Key features:
+    * There are **two pots**: pot(3,0) at top and pot(4,1) on the right wall.
+    * onion_dispensers: onion_dispenser(0,3) on the left wall and onion_dispenser(1,4) at the bottom.
+    * dish_dispenser: dish_dispenser(0,2) on the left wall.
+    * serving: serving(2,4) at the bottom.
+    * The layout is more open with a larger walkable area, but x=2,y=2 is a wall splitting access.
+
+  Suppose the user input describes the `random1` layout below:
+
+  ```
+  XXXPX
+  X 1 P
+  D2X X
+  O   X
+  XOSXX
+  ```
+  Facilities:
+    - pot: pot(3,0), pot(4,1)
+    - onion_dispenser: onion_dispenser(0,3), onion_dispenser(1,4)
+    - dish_dispenser: dish_dispenser(0,2)
+    - serving: serving(2,4)
+  Walkable cells: (1,1), (3,1), (1,2), (3,2), (1,3), (2,3), (3,3)
+  Initial state: player1 at (2,1) facing up; player2 at (1,2) facing up; both empty-handed; pot(3,0) empty; pot(4,1) empty.
+
+  Reasoning (do NOT include in output):
+    * Walkable cells = {(1,1),(3,1),(1,2),(3,2),(1,3),(2,3),(3,3)} — note (2,2) is a wall.
+    * pot(3,0) accessed from (3,1) face(up). pot(4,1) accessed from (3,1) face(right).
+    * onion_dispenser(0,3) accessed from (1,3) face(left). onion_dispenser(1,4) accessed from (1,3) face(down) or (2,3) face... wait: (1,4) is adjacent to (1,3) [down] and (2,4) is serving. So onion_dispenser(1,4) accessed from (1,3) face(down).
+    * dish_dispenser(0,2) accessed from (1,2) face(left).
+    * serving(2,4) accessed from (2,3) face(down).
+    * Path from left area to right area: (1,1)↔(3,1) are NOT directly connected (x=2,y=1 is walkable? Let me check: grid row y=1 is "X 1 P" → (0,1)=X, (1,1)=space, (2,1)=1(player1), (3,1)=space, (4,1)=P. So (2,1) IS walkable (player1 starts there). Full walkable: (1,1),(2,1),(3,1),(1,2),(3,2),(1,3),(2,3),(3,3).
+    * Corrected walkable cells: (1,1),(2,1),(3,1),(1,2),(3,2),(1,3),(2,3),(3,3).
+    * Strategy: player1 starts at (2,1) — can reach both left and right areas. player2 starts at (1,2).
+    * player1 ferries onions: move_to(1,3) face(left) interact(onion_dispenser(0,3)) → move_to(3,1) face(up) interact(pot(3,0)), repeat ×3.
+    * player2 gets dish: at (1,2) face(left) interact(dish_dispenser(0,2)) → wait for pot cooked → move_to(3,1) face(up) interact(pot(3,0)) → move_to(2,3) face(down) interact(serving(2,4)).
+    * player1 must vacate (3,1) before player2 scoops.
+
+  The exact JSON output a perfect planner would produce for the input above is:
+
+  ```json
+  {"player1_chain":["move_to(1,3)","face(left)","interact(onion_dispenser(0,3))","move_to(3,1)","face(up)","interact(pot(3,0))","move_to(1,3)","face(left)","interact(onion_dispenser(0,3))","move_to(3,1)","face(up)","interact(pot(3,0))","move_to(1,3)","face(left)","interact(onion_dispenser(0,3))","move_to(3,1)","face(up)","interact(pot(3,0))","move_to(1,3)"],"player2_chain":["face(left)","interact(dish_dispenser(0,2))","wait_entity(pot(3,0),cooked,eq,true)","move_to(3,1)","face(up)","interact(pot(3,0))","move_to(2,3)","face(down)","interact(serving(2,4))"]}
+  ```
+
+  Lessons from this example (apply to EVERY random1 input):
+    * **Walkable cells include (2,1)** — player1 starts there and it connects left/right corridors at row y=1.
+    * **pot(3,0)** is accessed from (3,1) facing UP. **pot(4,1)** is accessed from (3,1) facing RIGHT. Prefer pot(3,0) as it is more accessible.
+    * **onion_dispenser(0,3)** is accessed from (1,3) facing LEFT. **onion_dispenser(1,4)** is accessed from (1,3) facing DOWN.
+    * **dish_dispenser(0,2)** is accessed from (1,2) facing LEFT. player2 starts at (1,2) and can pick up the dish immediately without moving.
+    * **serving(2,4)** is accessed from (2,3) facing DOWN.
+    * player1 can freely move between left area (onion_dispenser) and right area (pot) via (2,1) — no hand-off needed.
+    * Always vacate (3,1) after the last onion so player2 can scoop the soup.
