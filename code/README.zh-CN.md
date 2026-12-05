@@ -25,6 +25,7 @@
 
 - Python 3.10+
 - `syncplan/`：`pip install -r syncplan/requirements.txt`，纯 CPU，但需要一个 OpenAI 兼容的 LLM 服务
+- `syncplan/` 的 EIA 与绘图工具（可选）：`pip install -r syncplan/requirements-optional.txt`
 - `syncplan/` 数据采集（可选）：`pip install gym==0.26.2`，另需 Adaptive-ToM 代码库里的 `overcooked_ai_py`
   与轻量适配层 `overcooked_env`；用 `OVERCOOKED_ROOT` 指向同时包含两者的目录。
 - `rl/`：`pip install -r rl/requirements.txt`，需要 GPU、CUDA 12.x、vLLM 与 DeepSpeed

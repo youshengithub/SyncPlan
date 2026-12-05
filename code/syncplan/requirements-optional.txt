@@ -1,0 +1,9 @@
+# Optional dependencies.
+#
+# The coordinator (core/, adapters/, prompts/) and SFT data collection work
+# with requirements.txt alone. These extras are only needed for the entity
+# interaction agent (EIA) and for the figure tooling.
+
+onnxruntime>=1.16   # eia/eia_manager.py loads the ensemble in eia/onnx_model/
+torch>=2.1          # eia/model.py, eia/training/* (only to retrain EIA)
+matplotlib>=3.7     # eia/training/train_neural.py, tools/visualize_chains.py

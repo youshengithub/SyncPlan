@@ -28,6 +28,7 @@ followed by planning-oriented RL with dense task progress and outcome-level exec
 
 - Python 3.10+
 - `syncplan/`: `pip install -r syncplan/requirements.txt` — CPU only, but needs an OpenAI-compatible LLM endpoint
+- `syncplan/` EIA and figure tooling (optional): `pip install -r syncplan/requirements-optional.txt`
 - `syncplan/` data collection (optional): `pip install gym==0.26.2`, plus `overcooked_ai_py` and the thin
   `overcooked_env` adapter that ship with the Adaptive-ToM codebase. Point `OVERCOOKED_ROOT` at the directory
   that contains both packages.
