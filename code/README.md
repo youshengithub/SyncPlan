@@ -30,6 +30,9 @@ followed by planning-oriented RL with dense task progress and outcome-level exec
 
 - Python 3.10+
 - `pec/`: `pip install -r pec/requirements.txt` — CPU only, but needs an OpenAI-compatible LLM endpoint
+- `pec/` data collection (optional): `pip install gym==0.26.2`, plus `overcooked_ai_py` and the thin
+  `overcooked_env` adapter that ship with the Adaptive-ToM codebase. Point `OVERCOOKED_ROOT` at the directory
+  that contains both packages.
 - `rl/`: `pip install -r rl/requirements.txt` — GPU, CUDA 12.x, vLLM and DeepSpeed
 - `training/`: `./install.sh` builds a `uv` virtualenv with LLaMA-Factory
 
@@ -57,6 +60,9 @@ python run_distill.py --layout symmetric_room --num_episodes 3000 --output_dir .
 `--layout` is one of `simple`, `symmetric_room`, `forced_coordination`. The script runs episodes, keeps only those
 whose action chains pass validation, and writes sharegpt-format JSONL. Re-running with the same `--output_dir`
 resumes and only fills the shortfall.
+
+> This step needs the Overcooked simulator. `training/data/overcooked_sft.jsonl` already contains the 4,939
+> samples used for the reported runs, so if you only want to train you can skip straight to step 2.
 
 ### 2. LoRA supervised fine-tuning
 

@@ -27,6 +27,8 @@
 
 - Python 3.10+
 - `pec/`：`pip install -r pec/requirements.txt`，纯 CPU，但需要一个 OpenAI 兼容的 LLM 服务
+- `pec/` 数据采集（可选）：`pip install gym==0.26.2`，另需 Adaptive-ToM 代码库里的 `overcooked_ai_py`
+  与轻量适配层 `overcooked_env`；用 `OVERCOOKED_ROOT` 指向同时包含两者的目录。
 - `rl/`：`pip install -r rl/requirements.txt`，需要 GPU、CUDA 12.x、vLLM 与 DeepSpeed
 - `training/`：执行 `./install.sh` 用 `uv` 建一个装了 LLaMA-Factory 的虚拟环境
 
@@ -53,6 +55,9 @@ python run_distill.py --layout symmetric_room --num_episodes 3000 --output_dir .
 
 `--layout` 取 `simple`、`symmetric_room`、`forced_coordination` 之一。脚本跑对局，只保留动作链通过校验的样本，
 输出 sharegpt 格式的 JSONL。用同一个 `--output_dir` 重跑会断点续采，只补差额。
+
+> 这一步依赖 Overcooked 模拟器。`training/data/overcooked_sft.jsonl` 已包含论文所用 4939 条样本，
+> 只想训练的话可以直接跳到第 2 步。
 
 ### 2. LoRA 监督微调
 

@@ -47,14 +47,26 @@ _IPC_ROOT = _HERE
 if _IPC_ROOT not in sys.path:
     sys.path.insert(0, _IPC_ROOT)
 
-# Adaptive-ToM env
-# 注意：/path/to/workspace/IPC 可能是符号链接，__file__ 的 realpath 可能不在 /path/to/workspace 下，
-# 所以使用固定的 /path/to/workspace 作为 workspace root 来定位 Adaptive-ToM
+# Overcooked 环境（提供 overcooked_env 与 overcooked_ai_py）
+# 解析顺序：OVERCOOKED_ROOT（直接指向 Adaptive-ToM 根）> WORKSPACE_ROOT 下的
+# Adaptive-ToM / adaptive-tom > 本文件上一级目录下的同名目录。
 _WORKSPACE_ROOT = os.environ.get("WORKSPACE_ROOT", "/path/to/workspace")
-_ADAPTIVE_TOM_ROOT = os.path.join(_WORKSPACE_ROOT, "Adaptive-ToM")
-if not os.path.exists(_ADAPTIVE_TOM_ROOT):
-    # fallback: 相对于 _IPC_ROOT 向上一级
-    _ADAPTIVE_TOM_ROOT = os.path.abspath(os.path.join(_IPC_ROOT, "..", "Adaptive-ToM"))
+_overcooked_candidates = [
+    os.environ.get("OVERCOOKED_ROOT", ""),
+    os.path.join(_WORKSPACE_ROOT, "Adaptive-ToM"),
+    os.path.join(_WORKSPACE_ROOT, "adaptive-tom"),
+    os.path.abspath(os.path.join(_IPC_ROOT, "..", "Adaptive-ToM")),
+    os.path.abspath(os.path.join(_IPC_ROOT, "..", "adaptive-tom")),
+]
+_ADAPTIVE_TOM_ROOT = next(
+    (c for c in _overcooked_candidates if c and os.path.isdir(c)),
+    _overcooked_candidates[1],
+)
+if not os.path.isdir(_ADAPTIVE_TOM_ROOT):
+    raise ImportError(
+        "找不到 Overcooked 环境目录。请设置 OVERCOOKED_ROOT 指向包含 "
+        "overcooked_env/ 与 overcooked_ai_py/ 的目录（见 README 第 1 步）。"
+    )
 if _ADAPTIVE_TOM_ROOT not in sys.path:
     sys.path.insert(0, _ADAPTIVE_TOM_ROOT)
 # overcooked_ai_py lives at Adaptive-ToM/overcooked/overcooked_ai_py
