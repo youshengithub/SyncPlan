@@ -5,8 +5,7 @@
 Reference implementation for **SyncPlan: Long-Horizon LLM Coordination with Explicit Synchronization and Adaptive
 Correction** (AAAI 2027).
 
-**Paper:** [arXiv:2608.01652](https://arxiv.org/abs/2608.01652) ·
-**Project page:** [`../docs/index.html`](../docs/index.html)
+**Paper:** [arXiv:2608.01652](https://arxiv.org/abs/2608.01652) · **Project page:** [`../docs/index.html`](../docs/index.html)
 
 An LLM multi-agent pipeline usually works for a few steps and then falls apart: each agent conditions on its own
 local context, small deviations accumulate, and by the time the plan is visibly wrong it is too late to repair it.
