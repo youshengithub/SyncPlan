@@ -1,8 +1,8 @@
-# SyncPlan
+# SyncPlan-Code
 
 **[English](README.md) · [中文](README.zh-CN.md)**
 
-Paper source, reference implementation and 4K explainers for **SyncPlan: Long-Horizon LLM Coordination with Explicit Synchronization and
+Reference implementation, project page and 4K explainers for **SyncPlan: Long-Horizon LLM Coordination with Explicit Synchronization and
 Adaptive Correction**.
 
 A multi-agent pipeline built from LLM calls usually works for a few steps and then falls apart: each agent
@@ -17,8 +17,7 @@ a synchronisation point it can return to, and a correction step revises the rema
 ## Files
 
 ```
-arxiv.tex, references.bib, aaai2027.sty, aaai2027.bst   the paper source
-figures/                                                figures
-docs/                                                   project page, compiled assets, both explainers
 code/                                                   reference implementation (see code/README.md)
+figures/                                                paper figures
+docs/                                                   project page, compiled assets, both explainers
 ```

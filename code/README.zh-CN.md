@@ -5,7 +5,6 @@
 **SyncPlan: Long-Horizon LLM Coordination with Explicit Synchronization and Adaptive Correction**（AAAI 2027）的参考实现。
 
 **论文：** [arXiv:2608.01652](https://arxiv.org/abs/2608.01652) ·
-**论文源码：** [`../arxiv.tex`](../arxiv.tex) ·
 **项目主页：** [`../docs/index.html`](../docs/index.html)
 
 用 LLM 搭起来的多智能体流程，往往能顺畅跑几步然后崩掉：每个智能体只看自己那点局部上下文，小的偏差不断累积，

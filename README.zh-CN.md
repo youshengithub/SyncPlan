@@ -1,8 +1,8 @@
-# SyncPlan
+# SyncPlan-Code
 
 **[English](README.md) · [中文](README.zh-CN.md)**
 
-**SyncPlan: Long-Horizon LLM Coordination with Explicit Synchronization and Adaptive Correction** 的论文源、参考实现与 4K 讲解。
+**SyncPlan: Long-Horizon LLM Coordination with Explicit Synchronization and Adaptive Correction** 的参考实现、项目页与 4K 讲解。
 
 由 LLM 调用搭起来的多智能体流水线，通常能跑几步然后崩掉：每个 agent 只依据自己的局部上下文做条件，小偏差不断累积，
 等到计划明显错了的时候已经来不及修。SyncPlan 把共享状态显式化 —— agent 在行动前先就共享状态达成一致，每个都保留一个
@@ -15,8 +15,7 @@
 ## 文件
 
 ```
-arxiv.tex, references.bib, aaai2027.sty, aaai2027.bst   论文源
-figures/                                                图
-docs/                                                   项目主页、编译素材、两支讲解视频
 code/                                                   参考实现（见 code/README.md）
+figures/                                                论文图
+docs/                                                   项目主页、编译素材、两支讲解视频
 ```
